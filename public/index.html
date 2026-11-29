@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mafia | Hosting Test</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #10131b; color: #eef1f8; display: grid; place-items: center; padding: 22px; }
+    main { width: min(100%, 560px); background: #191e2a; border: 1px solid #30394b; border-radius: 18px; padding: 24px; box-shadow: 0 18px 60px #0005; }
+    h1 { margin: 0 0 6px; font-size: 27px; }
+    .sub { color: #aab4c7; margin: 0 0 22px; line-height: 1.5; }
+    label { display: block; margin: 14px 0 7px; color: #cbd3e2; font-size: 14px; }
+    input, button { width: 100%; border-radius: 10px; padding: 12px 13px; font: inherit; }
+    input { color: #fff; background: #101520; border: 1px solid #3b465c; outline: none; }
+    input:focus { border-color: #8b9cff; }
+    button { border: 0; cursor: pointer; background: #7889f5; color: #101321; font-weight: 700; margin-top: 12px; }
+    button.secondary { background: #30394b; color: #eef1f8; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hidden { display: none !important; }
+    .panel { margin-top: 20px; padding-top: 18px; border-top: 1px solid #30394b; }
+    .code { font-size: 30px; letter-spacing: 7px; font-weight: 800; text-align: center; padding: 12px; background: #101520; border-radius: 12px; margin: 10px 0; }
+    .muted { color: #aab4c7; font-size: 13px; }
+    ul { padding-left: 20px; line-height: 1.8; }
+    #messages { height: 180px; overflow-y: auto; padding: 10px; background: #101520; border-radius: 10px; }
+    .message { margin: 0 0 9px; overflow-wrap: anywhere; }
+    .message strong { color: #aab5ff; }
+    #status { margin-top: 14px; color: #aab4c7; font-size: 13px; }
+    #status.error { color: #ff9b9b; }
+    @media (max-width: 420px) { main { padding: 18px; } .row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Mafia Hosting Test</h1>
+  <p class="sub">A tiny room and live-chat prototype. This is only to test whether multiple devices can communicate through the hosted server.</p>
+
+  <section id="entry">
+    <label for="name">Your player name</label>
+    <input id="name" maxlength="18" placeholder="e.g. Memehax">
+    <div class="row">
+      <button id="create">Create a room</button>
+      <button id="showJoin" class="secondary">Join a room</button>
+    </div>
+    <div id="joinArea" class="hidden">
+      <label for="roomCodeInput">Room code</label>
+      <input id="roomCodeInput" maxlength="5" placeholder="ABCDE">
+      <button id="join">Join room</button>
+    </div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="panel">
+      <div class="muted">ROOM CODE</div>
+      <div id="roomCode" class="code"></div>
+      <div class="muted" style="text-align:center">Share this code with the other players.</div>
+    </div>
+    <div class="panel">
+      <h2>Players <span id="playerCount" class="muted"></span></h2>
+      <ul id="players"></ul>
+    </div>
+    <div class="panel">
+      <h2>Live chat</h2>
+      <div id="messages"></div>
+      <label for="chatInput">Send a message</label>
+      <div class="row">
+        <input id="chatInput" maxlength="250" placeholder="Type something...">
+        <button id="send">Send</button>
+      </div>
+    </div>
+  </section>
+  <div id="status">Connecting to server…</div>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  let socket;
+  let joined = false;
+
+  function setStatus(message, isError = false) {
+    $("status").textContent = message;
+    $("status").className = isError ? "error" : "";
+  }
+
+  function connect() {
+    const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+    socket = new WebSocket(`${protocol}//${location.host}`);
+    socket.addEventListener("open", () => setStatus("Connected to the server."));
+    socket.addEventListener("close", () => {
+      joined = false;
+      setStatus("Disconnected from server. Refresh the page to try again.", true);
+    });
+    socket.addEventListener("error", () => setStatus("Could not connect to the server.", true));
+    socket.addEventListener("message", event => {
+      let data;
+      try { data = JSON.parse(event.data); } catch { return; }
+      if (data.type === "error") return setStatus(data.message, true);
+      if (data.type === "joined") {
+        joined = true;
+        $("entry").classList.add("hidden");
+        $("game").classList.remove("hidden");
+        $("roomCode").textContent = data.roomCode;
+        setStatus("You joined the room.");
+      }
+      if (data.type === "room-update") {
+        $("playerCount").textContent = `(${data.players.length})`;
+        $("players").replaceChildren();
+        data.players.forEach(name => {
+          const li = document.createElement("li");
+          li.textContent = name;
+          $("players").appendChild(li);
+        });
+        $("messages").replaceChildren();
+        data.messages.forEach(item => {
+          const p = document.createElement("p");
+          p.className = "message";
+          const strong = document.createElement("strong");
+          strong.textContent = `${item.name} (${item.time}): `;
+          p.append(strong, document.createTextNode(item.message));
+          $("messages").appendChild(p);
+        });
+        $("messages").scrollTop = $("messages").scrollHeight;
+      }
+    });
+  }
+
+  function send(payload) {
+    if (socket && socket.readyState === WebSocket.OPEN) {
+      socket.send(JSON.stringify(payload));
+    } else {
+      setStatus("Not connected yet. Please wait or refresh.", true);
+    }
+  }
+
+  $("create").addEventListener("click", () => {
+    send({ type: "create-room", name: $("name").value });
+  });
+  $("showJoin").addEventListener("click", () => $("joinArea").classList.toggle("hidden"));
+  $("join").addEventListener("click", () => {
+    send({ type: "join-room", name: $("name").value, roomCode: $("roomCodeInput").value });
+  });
+  $("send").addEventListener("click", () => {
+    send({ type: "chat", message: $("chatInput").value });
+    $("chatInput").value = "";
+  });
+  $("chatInput").addEventListener("keydown", event => {
+    if (event.key === "Enter") $("send").click();
+  });
+
+  connect();
+</script>
+</body>
+</html>

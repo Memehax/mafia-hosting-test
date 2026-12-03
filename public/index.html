@@ -8,11 +8,47 @@
     :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; background: #10131b; color: #eef1f8; display: grid; place-items: center; padding: 22px; }
-    main { width: min(100%, 560px); background: #191e2a; border: 1px solid #30394b; border-radius: 18px; padding: 24px; box-shadow: 0 18px 60px #0005; }
+    main { position: relative; width: min(100%, 560px); background: #191e2a; border: 1px solid #30394b; border-radius: 18px; padding: 24px; box-shadow: 0 18px 60px #0005; }
     h1 { margin: 0 0 6px; font-size: 27px; }
     .sub { color: #aab4c7; margin: 0 0 22px; line-height: 1.5; }
     label { display: block; margin: 14px 0 7px; color: #cbd3e2; font-size: 14px; }
-    input, button { width: 100%; border-radius: 10px; padding: 12px 13px; font: inherit; }
+    input, select, button {
+      width: 100%;
+      border-radius: 10px;
+      padding: 12px 13px;
+      font: inherit;
+    }
+
+    select {
+      color: #fff;
+      background: #101520;
+      border: 1px solid #3b465c;
+      outline: none;
+    }
+
+    select:focus {
+      border-color: #8b9cff;
+    }
+
+    select:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    #phasePanel {
+  text-align: center;
+}
+
+#phaseName {
+  color: #aab5ff;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+#phaseTimer {
+  font-size: 42px;
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
     input { color: #fff; background: #101520; border: 1px solid #3b465c; outline: none; }
     input:focus { border-color: #8b9cff; }
     button { border: 0; cursor: pointer; background: #7889f5; color: #101321; font-weight: 700; margin-top: 12px; }
@@ -27,15 +63,342 @@
     #messages { height: 180px; overflow-y: auto; padding: 10px; background: #101520; border-radius: 10px; }
     .message { margin: 0 0 9px; overflow-wrap: anywhere; }
     .message strong { color: #aab5ff; }
+    .player-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .player-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: #263b32;
+  color: #8ee0ad;
+}
+
+.player-status.eliminated {
+  background: #422c35;
+  color: #ff9b9b;
+}
+
+.test-eliminate {
+  width: auto;
+  margin: 0;
+  padding: 5px 9px;
+  font-size: 11px;
+  background: #422c35;
+  color: #ffb0b0;
+}
+
+  .host-badge {
+    font-size: 11px;
+    color: #aab5ff;
+    background: #303858;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
     #status { margin-top: 14px; color: #aab4c7; font-size: 13px; }
+    #status:empty { display: none; }
     #status.error { color: #ff9b9b; }
+        .role-group {
+      margin-top: 20px;
+    }
+
+    .role-group h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #aab5ff;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .auto-config-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    #autoHelpers {
+      width: 20px;
+      height: 20px;
+      accent-color: #7889f5;
+    }
+
+    .role-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      background: #101520;
+      border: 1px solid #30394b;
+      border-radius: 10px;
+    }
+
+    .role-card label {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .role-card input {
+      width: 65px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    #roleTotal {
+      margin-top: 18px;
+      font-weight: 600;
+    }
+    #spectatorScreen h2 {
+  color: #aab5ff;
+}
+
+#spectatorScreen h1 {
+  font-size: 22px;
+  color: #ff9b9b;
+}   
+
+    @media (max-width: 420px) {
+      .role-grid {
+        grid-template-columns: 1fr;
+      }
+    }
     @media (max-width: 420px) { main { padding: 18px; } .row { grid-template-columns: 1fr; gap: 0; } }
+
+.target-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+
+.target-button {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 8px 5px;
+  font-size: 12px;
+  border: 1px solid #3b465c;
+  border-radius: 12px;
+  background: #101520;
+  color: #eef1f8;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.target-button:hover:not(:disabled) {
+  border-color: #8b9cff;
+  background: #20283d;
+}
+
+.target-button.selected {
+  border-color: #aab5ff;
+  background: #303858;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px #aab5ff;
+}
+
+.target-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.target-skip {
+  width: 100%;
+  margin: 4px 0 0;
+  background: #30394b;
+  color: #eef1f8;
+}
+
+.target-confirm {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.target-grid-empty {
+  grid-column: 1 / -1;
+  padding: 12px;
+  border: 1px dashed #3b465c;
+  border-radius: 10px;
+  color: #aab4c7;
+  text-align: center;
+}
+
+
+
+#voteStatus {
+  min-height: 18px;
+  margin-top: 10px;
+}
+
+#votingTotals {
+  list-style: none;
+  padding: 0;
+}
+
+#votingTotals li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  margin-bottom: 7px;
+  background: #101520;
+  border: 1px solid #30394b;
+  border-radius: 8px;
+}
+
+#votingOutcome {
+  line-height: 1.5;
+  color: #aab5ff;
+}
+
+#votingTotals li.voting-leader {
+  border-color: #aab5ff;
+  background: #252d46;
+  box-shadow: inset 3px 0 0 #aab5ff;
+}
+
+#tieCandidatesPanel {
+  border-color: #8b9cff;
+  background: #20283d;
+}
+
+#tieCandidatesPrompt {
+  color: #aab5ff;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.announcement-message {
+  padding: 8px 10px;
+  border-left: 3px solid #aab5ff;
+  background: #20283d;
+  border-radius: 6px;
+}
+
+.announcement-message strong {
+  color: #aab5ff;
+}
+
+    #ghostMessages {
+  height: 180px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #101520;
+  border: 1px solid #69718a;
+  border-radius: 10px;
+}
+
+#ghostMessages .message strong {
+  color: #aab4c7;
+}
+
+.chat-messages {
+  height: 220px;
+  overflow-y: auto;
+  padding: 12px;
+  background: #101520;
+  border: 1px solid #3b465c;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+
+.chat-message {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.chat-message strong {
+  color: #aab5ff;
+}
+
+.chat-message small {
+  color: #7f8ba3;
+  font-size: 11px;
+  margin-left: 5px;
+}
+    .round-divider {
+      text-align: center;
+      color: #8e9ab0;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      padding: 8px 0;
+      border-top: 1px solid #3b465c;
+      border-bottom: 1px solid #3b465c;
+      margin: 12px 0;
+    }
+    .announcement-message strong { color: #ffd43b; }
+    .private-announcement-message {
+      background: #28233b;
+      border-left: 3px solid #b197fc;
+      border-radius: 6px;
+      padding: 8px;
+    }
+    .private-announcement-message strong { color: #c5a8ff; }
+    .role-card-button {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      padding: 0;
+      margin: 0;
+      border-radius: 50%;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+    }
+    .role-card-modal {
+      position: absolute;
+      top: 58px;
+      right: 12px;
+      z-index: 6;
+      width: min(280px, calc(100% - 24px));
+      background: #20283d;
+      border: 1px solid #596582;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 12px 35px #0009;
+    }
+    .role-card-modal h2 { margin: 0 36px 8px 0; }
+    .role-card-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      padding: 0;
+      margin: 0;
+      border-radius: 50%;
+    }
   </style>
 </head>
 <body>
 <main>
-  <h1>Mafia Hosting Test</h1>
-  <p class="sub">A tiny room and live-chat prototype. This is only to test whether multiple devices can communicate through the hosted server.</p>
+  <div id="prototypeHeader">
+    <h1>Mafia Hosting Test</h1>
+    <p class="sub">A tiny room and live-chat prototype. This is only to test whether multiple devices can communicate through the hosted server.</p>
+  </div>
+  <button id="roleCardButton" class="role-card-button hidden" type="button" aria-label="Show my role card" title="Show my role">▣</button>
+  <div id="roleCardModal" class="role-card-modal hidden">
+    <button id="roleCardClose" class="role-card-close secondary" type="button" aria-label="Close role card">×</button>
+    <h2 id="roleCardName">Your Role</h2>
+    <p id="roleCardFaction" class="muted"></p>
+    <p class="muted">This is your private role. Do not show it to other players.</p>
+  </div>
 
   <section id="entry">
     <label for="name">Your player name</label>
@@ -51,7 +414,18 @@
     </div>
   </section>
 
-  <section id="game" class="hidden">
+    <div id="roleReveal" class="panel hidden">
+      <h2>Your Role</h2>
+      <h1 id="assignedRole"></h1>
+      <p id="assignedFaction" class="muted"></p>
+      <p class="muted">
+        This is your private role. Do not show it to other players.
+      </p>
+      <button id="enterGame">Continue to Game</button>
+    </div>
+
+    <div id="lobbyScreen" class="hidden">
+
     <div class="panel">
       <div class="muted">ROOM CODE</div>
       <div id="roomCode" class="code"></div>
@@ -61,6 +435,83 @@
       <h2>Players <span id="playerCount" class="muted"></span></h2>
       <ul id="players"></ul>
     </div>
+    <div class="panel" id="settingsPanel">
+      <h2>Lobby Settings</h2>
+
+      <label for="playerLimit">Maximum players</label>
+      <select id="playerLimit">
+        <option value="4">4 players</option>
+        <option value="5">5 players</option>
+        <option value="6">6 players</option>
+        <option value="7">7 players</option>
+        <option value="8">8 players</option>
+        <option value="9">9 players</option>
+        <option value="10">10 players</option>
+        <option value="11">11 players</option>
+        <option value="12">12 players</option>
+        <option value="13">13 players</option>
+        <option value="14">14 players</option>
+        <option value="15">15 players</option>
+        <option value="16">16 players</option>
+      </select>
+
+      <p id="settingsHint" class="muted">
+        Only the host can change lobby settings.
+      </p>
+    </div>
+
+    <div class="panel" id="roleConfigPanel">
+      <h2>Role Configuration</h2>
+
+      <label for="roleMode">Configuration Mode</label>
+        <select id="roleMode">
+          <option value="manual">Manual Mode</option>
+          <option value="automatic">Automatic Mode</option>
+        </select>
+
+        <p id="roleModeHint" class="muted">
+          Choose each individual role and its quantity.
+        </p>
+
+        <div id="manualRoleConfig">
+          <div id="roleGroups"></div>
+          <p id="roleTotal" class="muted"></p>
+        </div>
+
+        <div id="automaticRoleConfig" class="hidden">
+          <p class="muted">
+            Set how many players belong to each faction. The game will select
+            individual roles automatically.
+          </p>
+
+          <div class="auto-config-grid">
+            <div class="role-card">
+              <label for="autoMafia">Mafia Team</label>
+              <input id="autoMafia" type="number" min="0" max="16" value="0">
+            </div>
+
+            <div class="role-card">
+              <label for="autoCivilian">Civilians</label>
+              <input id="autoCivilian" type="number" min="0" max="16" value="0">
+            </div>
+
+            <div class="role-card">
+              <label for="autoNeutral">Neutrals</label>
+              <input id="autoNeutral" type="number" min="0" max="16" value="0">
+            </div>
+          </div>
+
+          <div class="role-card" style="margin-top: 12px;">
+            <label for="autoHelpers">Enable one random Helper</label>
+            <input id="autoHelpers" type="checkbox">
+          </div>
+
+          <p id="autoRoleTotal" class="muted"></p>
+        </div>
+        <button id="startGame">Start Game</button>
+        <p id="startGameHint" class="muted"></p>
+    </div>
+
     <div class="panel">
       <h2>Live chat</h2>
       <div id="messages"></div>
@@ -70,17 +521,1080 @@
         <button id="send">Send</button>
       </div>
     </div>
-  </section>
+  </div>
+  <div id="gameScreen" class="hidden">
+  <div class="panel hidden" id="gameOverPanel">
+    <h2 id="gameOverTitle">Game Over</h2>
+    <p id="gameOverReason"></p>
+    <h3>Final Roles</h3>
+    <ul id="finalRoleList"></ul>
+  </div>
+  <div class="panel" id="phasePanel">
+    <h2 id="phaseName">Waiting...</h2>
+    <p class="muted">Round <span id="roundNumber">0</span></p>
+    <h1 id="phaseTimer">00:00</h1>
+  </div>
+
+  <!-- VOTING PANEL -->
+<div class="panel hidden" id="votingPanel">
+  <h2 id="votingTitle">Cast Your Vote</h2>
+
+  <p class="muted" id="votingInstructions">
+    Select a player or choose Skip.
+    Your vote is anonymous.
+  </p>
+
+  <div id="voteTargetGrid" class="target-grid" aria-label="Voting targets"></div>
+  <button id="voteSkip" class="target-button target-skip" type="button">Skip Vote</button>
+
+  <p id="voteStatus" class="muted"></p>
+</div>
+
+<!-- NIGHT ACTION PANEL -->
+<div class="panel hidden" id="nightActionPanel">
+  <h2 id="nightActionTitle">Night Action</h2>
+  <p class="muted" id="nightActionInstructions"></p>
+  <div id="hitmanGuessContainer" class="hidden">
+    <label for="hitmanGuessRole">Guess the target's role</label>
+    <select id="hitmanGuessRole">
+      <option value="">Choose a role...</option>
+    </select>
+  </div>
+  <div id="nightTargetGrid" class="target-grid" aria-label="Night action targets"></div>
+  <p id="nightActionStatus" class="muted"></p>
+</div>
+
+<!-- PRIVATE MAFIA CHAT -->
+<div class="panel hidden" id="mafiaChatPanel">
+  <h2>Mafia Channel</h2>
+  <p class="muted">Private channel. Available during Night to the Mafia and Helpers who have made contact.</p>
+  <div id="mafiaMessages" class="chat-messages"></div>
+  <label for="mafiaInput">Send a message</label>
+  <div class="row">
+    <input id="mafiaInput" maxlength="250" placeholder="Message your team...">
+    <button id="mafiaSend">Send</button>
+  </div>
+</div>
+
+<div class="panel hidden" id="tieCandidatesPanel">
+  <h2>Tied Candidates</h2>
+  <p id="tieCandidatesPrompt"></p>
+  <p class="muted" id="tieCandidatesInstructions"></p>
+</div>
+
+<div class="panel hidden" id="judgePanel">
+  <h2>Judge's Special Ability</h2>
+
+  <p class="muted">
+    Reveal your role and select a player or Skip.
+    Your decision will override the normal voting result.
+    You can only use this ability once per game.
+  </p>
+
+  <div id="judgeTargetGrid" class="target-grid" aria-label="Judge targets"></div>
+  <button id="judgeSkip" class="target-button target-skip" type="button">Skip</button>
+  <button id="judgeActivate" class="target-confirm" type="button">Reveal Role & Override Vote</button>
+
+  <p id="judgeStatus" class="muted"></p>
+</div>
+
+<div class="panel hidden" id="judgeAnnouncementPanel">
+  <h2>Judge's Public Declaration</h2>
+  <p id="judgeAnnouncementText"></p>
+</div>
+
+<!-- VOTING RESULTS PANEL -->
+<div class="panel hidden" id="votingResultsPanel">
+  <h2>Voting Results</h2>
+
+  <p id="votingOutcome"></p>
+
+  <h3>Vote Totals</h3>
+  <ul id="votingTotals"></ul>
+</div>
+
+  <div class="panel">
+    <h2>Players</h2>
+    <ul id="gamePlayers"></ul>
+  </div>
+
+  <div class="panel" id="discussionChatPanel">
+  <h2>Public Discussion Chat</h2>
+  <p class="muted" id="discussionChatNotice">
+    Chat is only available during the Discussion phase.
+  </p>
+
+  <div id="discussionMessages" class="chat-messages"></div>
+
+  <label for="discussionInput">Send a message</label>
+  <div class="row">
+    <input
+      id="discussionInput"
+      maxlength="250"
+      placeholder="Type something..."
+    >
+    <button id="discussionSend">Send</button>
+  </div>
+</div>
+</div>
+    <div id="spectatorScreen" class="hidden">
+  <div class="panel">
+    <h2>Spectator Mode</h2>
+    <h1>You have been eliminated.</h1>
+    <p class="muted">
+      You are now observing the match. Your role remains hidden
+      from living players until the match ends.
+    </p>
+  </div>
+
+  <div class="panel" id="spectatorPhasePanel">
+    <h2 id="spectatorPhaseName">Waiting...</h2>
+    <p class="muted">Round <span id="spectatorRoundNumber">0</span></p>
+    <h1 id="spectatorPhaseTimer">00:00</h1>
+  </div>
+
+  <div class="panel">
+    <h2>Players</h2>
+    <ul id="spectatorPlayers"></ul>
+  </div>
+
+  <div class="panel hidden" id="spectatorDiscussionPanel">
+  <h2>Public Discussion Chat</h2>
+  <p class="muted">You can observe the conversation, but cannot send messages.</p>
+
+  <div id="spectatorDiscussionMessages" class="chat-messages"></div>
+</div>
+
+    <div class="panel">
+  <h2>Ghost Channel</h2>
+  <p class="muted">Only eliminated players can see and use this chat.</p>
+
+  <div id="ghostMessages"></div>
+
+  <label for="ghostInput">Send a message</label>
+  <div class="row">
+    <input
+      id="ghostInput"
+      maxlength="250"
+      placeholder="Message other spectators..."
+    >
+    <button id="ghostSend">Send</button>
+  </div>
+</div>
+  </div>
   <div id="status">Connecting to server…</div>
 </main>
 <script>
   const $ = id => document.getElementById(id);
+    const ROLE_GROUPS = [
+    {
+      title: "Mafia",
+      roles: [
+        ["mafia", "Mafia"],
+        ["spy", "Spy"],
+        ["sniper", "Sniper"],
+        ["revenant", "Revenant"],
+        ["hitman", "Hitman"],
+        ["saboteur", "Saboteur"],
+        ["forger", "Forger"],
+      ],
+    },
+    {
+      title: "Civilian - Vital",
+      roles: [
+        ["detective", "Detective"],
+        ["doctor", "Doctor"],
+      ],
+    },
+    {
+      title: "Civilian - Passive",
+      roles: [
+        ["judge", "Judge"],
+        ["soldier", "Soldier"],
+        ["nurse", "Nurse"],
+        ["insomniac", "Insomniac"],
+        ["martyrdom", "Martyrdom"],
+      ],
+    },
+    {
+      title: "Civilian - Special",
+      roles: [
+        ["reporter", "Reporter"],
+        ["priest", "Priest"],
+        ["bounty_hunter", "Bounty Hunter"],
+        ["witch", "Witch"],
+        ["investigator", "Investigator"],
+        ["archivist", "Archivist"],
+      ],
+    },
+    {
+      title: "Neutral",
+      roles: [
+        ["jester", "Jester"],
+        ["grave_robber", "Grave Robber"],
+        ["snitch", "Snitch"],
+        ["survivor", "Survivor"],
+        ["deceiver", "Deceiver"],
+      ],
+    },
+  ];
+  const hitmanGuessSelect = document.getElementById("hitmanGuessRole");
+  ROLE_GROUPS.flatMap(group => group.roles).forEach(([roleId, roleName]) => {
+    const option = document.createElement("option");
+    option.value = roleId;
+    option.textContent = roleName;
+    hitmanGuessSelect.appendChild(option);
+  });
+
   let socket;
-  let joined = false;
+let joined = false;
+let hasEnteredGame = false;
+let playerId = null;
+
+let myRole = null;
+let myFaction = null;
+let judgeAbilityUsed = false;
+
+let myVoteTargetId = "skip";
+let myJudgeTargetId = "skip";
+let currentVotePhase = null;
+let voteConfirmed = false;
+let myNightTargetId = null;
+let nightTargetConfirmed = false;
+let currentNightRound = null;
+let myNightAbility = null;
+let myCanUseMafiaChannel = false;
+let myNightAbilityDisabled = false;
+let mafiaSharedTargetId = null;
+
+function updateGameScreen(room) {
+  $("prototypeHeader").classList.toggle("hidden", room.gameStarted);
+  $("roleCardButton").classList.toggle("hidden", !room.gameStarted);
+  if (!room.gameStarted) {
+    $("lobbyScreen").classList.remove("hidden");
+    $("roleReveal").classList.add("hidden");
+    $("gameScreen").classList.add("hidden");
+    return;
+  }
+
+  $("lobbyScreen").classList.add("hidden");
+
+  if (room.gameOver) {
+    $("spectatorScreen").classList.add("hidden");
+    $("roleReveal").classList.add("hidden");
+    $("gameScreen").classList.remove("hidden");
+    $("gameOverPanel").classList.remove("hidden");
+    $("phasePanel").classList.add("hidden");
+    ["nightActionPanel", "mafiaChatPanel", "votingPanel", "tieCandidatesPanel", "judgePanel", "judgeAnnouncementPanel", "votingResultsPanel", "discussionChatPanel"].forEach(id => $(id).classList.add("hidden"));
+    const factionName = room.gameOver.winningFaction === "mafia" ? "Mafia" : room.gameOver.winningFaction === "civilian" ? "Civilians" : "Neutral";
+    $("gameOverTitle").textContent = room.gameOver.soleWinnerId ? "Individual Victory" : `${factionName} Victory`;
+    $("gameOverReason").textContent = room.gameOver.reason || "The game has ended.";
+    $("finalRoleList").replaceChildren();
+    room.playerDetails.forEach(player => {
+      const li = document.createElement("li");
+      const isWinner = (room.gameOver.winnerIds || []).includes(player.id);
+      li.textContent = `${player.name} — ${player.role ? player.role.replaceAll("_", " ").replace(/\b\w/g, char => char.toUpperCase()) : "Unknown"} (${player.faction || "unknown"})${isWinner ? " · WINNER" : ""}`;
+      $("finalRoleList").appendChild(li);
+    });
+    setStatus("");
+    return;
+  }
+  $("gameOverPanel").classList.add("hidden");
+  $("phasePanel").classList.remove("hidden");
+
+    // Check whether the current player has been eliminated
+  const currentPlayer = room.playerDetails.find(
+    player => player.id === playerId
+  );
+
+  if (currentPlayer?.status === "eliminated") {
+    $("roleReveal").classList.add("hidden");
+    $("gameScreen").classList.add("hidden");
+    $("spectatorScreen").classList.remove("hidden");
+
+    $("spectatorPlayers").replaceChildren();
+
+    room.playerDetails.forEach(player => {
+      const li = document.createElement("li");
+      li.className = "player-row";
+
+      const name = document.createElement("span");
+      name.textContent = player.name;
+      if (player.color) name.style.color = player.color;
+
+      const status = document.createElement("span");
+      status.className = `player-status ${player.status}`;
+      status.textContent = (player.status || "alive").toUpperCase();
+
+      if (player.id === playerId) {
+        const you = document.createElement("span");
+        you.className = "muted";
+        you.textContent = "(You)";
+        li.append(name, you, status);
+      } else {
+        li.append(name, status);
+      }
+      $("spectatorPlayers").appendChild(li);
+    });
+
+    renderDiscussionMessages(
+  room.messages || [],
+  "spectatorDiscussionMessages"
+);
+
+$("spectatorDiscussionPanel").classList.toggle(
+  "hidden",
+  !["discussion", "night"].includes(room.phase)
+);
+$("spectatorDiscussionPanel").querySelector("h2").textContent = room.phase === "night"
+  ? "Night Chat (Spectator View)"
+  : "Public Discussion Chat";
+
+    return;
+  }
+
+  $("spectatorScreen").classList.add("hidden");
+  if (hasEnteredGame) {
+    $("gameScreen").classList.remove("hidden");
+    $("roleReveal").classList.add("hidden");
+  } else {
+    $("gameScreen").classList.add("hidden");
+    $("roleReveal").classList.remove("hidden");
+  }
+
+  $("gamePlayers").replaceChildren();
+
+  room.playerDetails.forEach(player => {
+  const li = document.createElement("li");
+  li.className = "player-row";
+
+  const name = document.createElement("span");
+  name.textContent = player.name;
+  if (player.color) name.style.color = player.color;
+
+  if (player.id === playerId) {
+    const you = document.createElement("span");
+    you.className = "muted";
+    you.textContent = "(You)";
+    li.append(name, you);
+  } else {
+    li.appendChild(name);
+  }
+
+  const status = document.createElement("span");
+  status.className = `player-status ${player.status}`;
+  status.textContent = (player.status || "alive").toUpperCase();
+
+  li.append(status);
+
+  // Temporary testing control for the host
+  if (
+    room.hostId === playerId &&
+    player.id !== playerId &&
+    player.status === "alive"
+  ) {
+    const eliminateButton = document.createElement("button");
+    eliminateButton.className = "test-eliminate";
+    eliminateButton.textContent = "Test eliminate";
+
+    eliminateButton.addEventListener("click", () => {
+      send({
+        type: "test-eliminate",
+        targetId: player.id,
+      });
+    });
+
+    li.appendChild(eliminateButton);
+  }
+
+  $("gamePlayers").appendChild(li);
+});
+
+renderDiscussionMessages(room.messages || [], "discussionMessages", room.privateAnnouncements || []);
+
+const isNightChat = room.phase === "night";
+$("discussionChatPanel").classList.toggle(
+  "hidden",
+  !["discussion", "night"].includes(room.phase)
+);
+$("mafiaChatPanel").classList.add("hidden");
+$("discussionChatPanel").querySelector("h2").textContent = isNightChat
+  ? "Night Chat"
+  : "Public Discussion Chat";
+$("discussionChatNotice").textContent = isNightChat
+  ? (myRole === "mafia" || (myCanUseMafiaChannel && currentPlayer?.status === "alive")
+      ? "Private Mafia channel. Only Mafia, Met Helpers, and spectators can see these messages."
+      : "Your Night messages are private memos visible only to you and spectators.")
+  : "Chat is only available during the Discussion phase.";
+$("discussionInput").placeholder = isNightChat ? "Write your Night message..." : "Type something...";
+$("discussionInput").disabled = currentPlayer?.status !== "alive";
+$("discussionSend").disabled = currentPlayer?.status !== "alive";
+}
+
+function renderDiscussionMessages(
+  messages,
+  containerId = "discussionMessages",
+  privateAnnouncements = []
+) {
+  const container = $(containerId);
+  container.replaceChildren();
+  const visibleMessages = [...(messages || []), ...(privateAnnouncements || [])]
+    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+  visibleMessages.forEach(item => {
+    const messageDiv = document.createElement("div");
+    messageDiv.className = item.type === "announcement"
+      ? "chat-message announcement-message"
+      : item.type === "private-announcement"
+        ? "chat-message private-announcement-message"
+        : item.type === "round-divider"
+          ? "round-divider"
+          : "chat-message";
+    if (item.type === "round-divider") {
+      messageDiv.textContent = item.message;
+      container.appendChild(messageDiv);
+      return;
+    }
+
+    const name = document.createElement("strong");
+    const text = document.createElement("span");
+    const time = document.createElement("small");
+
+    name.textContent = `${item.name}: `;
+    if (item.color) name.style.color = item.color;
+    text.textContent = item.message;
+    time.textContent = item.time;
+
+    if (item.chatChannel) {
+      const channel = document.createElement("small");
+      channel.textContent = item.chatChannel === "mafia" ? " · MAFIA CHANNEL" : " · PRIVATE MEMO";
+      channel.style.color = "#8e9ab0";
+      messageDiv.append(name, text, channel, time);
+    } else {
+      messageDiv.append(name, text, time);
+    }
+    container.appendChild(messageDiv);
+  });
+
+  container.scrollTop = container.scrollHeight;
+}
+
+function appendGhostMessage(item) {
+  const p = document.createElement("p");
+  p.className = "message";
+
+  const strong = document.createElement("strong");
+  strong.textContent = `${item.name} (${item.time}): `;
+  if (item.color) strong.style.color = item.color;
+
+  p.append(strong, document.createTextNode(item.message));
+
+  $("ghostMessages").appendChild(p);
+  $("ghostMessages").scrollTop = $("ghostMessages").scrollHeight;
+}
+
+function updateJudgeAnnouncement(room) {
+  const announcement = room.judgeAnnouncement;
+  const panel = $("judgeAnnouncementPanel");
+
+  if (!announcement) {
+    panel.classList.add("hidden");
+    return;
+  }
+
+  panel.classList.remove("hidden");
+
+  $("judgeAnnouncementText").textContent =
+    `${announcement.judgeName} has revealed themselves as the Judge ` +
+    `and selected ${announcement.targetName}. ` +
+    `This decision overrides the normal voting result.`;
+}
+
+function updateTieCandidatesPanel(room) {
+  const panel = $("tieCandidatesPanel");
+  const isTiePhase =
+    room.phase === "tieDiscussion" || room.phase === "tieVoting";
+  const candidates = (room.tieCandidates || [])
+    .map(id => room.playerDetails.find(player => player.id === id)?.name)
+    .filter(Boolean);
+
+  if (!isTiePhase || candidates.length < 2) {
+    panel.classList.add("hidden");
+    return;
+  }
+
+  panel.classList.remove("hidden");
+  $("tieCandidatesPrompt").textContent = candidates.join(" or ") + "?";
+  $("tieCandidatesInstructions").textContent =
+    room.phase === "tieDiscussion"
+      ? "These players are tied and will proceed to a tie-break vote."
+      : "Vote for one of these tied candidates or choose Skip. The candidates cannot vote.";
+}
+
+function renderTargetGrid(containerId, players, selectedId, onSelect, disabled = false) {
+  const grid = $(containerId);
+  grid.replaceChildren();
+
+  if (!players.length) {
+    const empty = document.createElement("div");
+    empty.className = "target-grid-empty";
+    empty.textContent = "No eligible players.";
+    grid.appendChild(empty);
+    return;
+  }
+
+  players.forEach(player => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "target-button";
+    button.textContent =
+      player.name + (player.isYou ? " (You)" : "");
+    button.disabled = disabled;
+    button.classList.toggle("selected", selectedId === player.id);
+    button.setAttribute("aria-pressed", String(selectedId === player.id));
+    button.addEventListener("click", () => onSelect(player.id));
+    grid.appendChild(button);
+  });
+}
+
+function updateVotingPanel(room) {
+  const panel = $("votingPanel");
+  const phase = room.phase;
+
+  if (currentVotePhase !== phase) {
+    currentVotePhase = phase;
+    myVoteTargetId = "skip";
+    voteConfirmed = false;
+  }
+
+  const isVotingPhase = phase === "voting" || phase === "tieVoting";
+
+  if (!isVotingPhase) {
+    panel.classList.add("hidden");
+    return;
+  }
+
+  panel.classList.remove("hidden");
+
+  const currentPlayer = room.playerDetails.find(player => player.id === playerId);
+  const tiedCandidates = room.tieCandidates || [];
+  const isTiedCandidate =
+    phase === "tieVoting" && tiedCandidates.includes(playerId);
+  const isAlive = currentPlayer?.status === "alive";
+  const canVote = isAlive && !isTiedCandidate;
+
+  $("votingTitle").textContent =
+    phase === "tieVoting" ? "Tie Voting" : "Cast Your Vote";
+
+  $("votingInstructions").textContent =
+    phase === "tieVoting"
+      ? "Choose one of the tied candidates, or skip. Your vote is anonymous."
+      : "Choose any living player, including yourself, or skip. Your vote is anonymous.";
+
+  const eligibleTargets = room.playerDetails
+    .filter(player => {
+      if (player.status !== "alive") return false;
+      if (phase === "tieVoting" && !tiedCandidates.includes(player.id)) return false;
+      return true;
+    })
+    .map(player => ({ ...player, isYou: player.id === playerId }));
+
+  if (
+    myVoteTargetId !== "skip" &&
+    !eligibleTargets.some(player => player.id === myVoteTargetId)
+  ) {
+    myVoteTargetId = "skip";
+    voteConfirmed = false;
+  }
+
+  renderTargetGrid(
+    "voteTargetGrid",
+    eligibleTargets,
+    myVoteTargetId,
+    targetId => {
+      myVoteTargetId = targetId;
+      voteConfirmed = false;
+      updateVotingPanel(room);
+      send({ type: "submit-vote", targetId });
+      $("voteStatus").textContent = "Submitting vote...";
+    },
+    !canVote
+  );
+
+  $("voteSkip").classList.toggle("selected", myVoteTargetId === "skip");
+  $("voteSkip").setAttribute("aria-pressed", String(myVoteTargetId === "skip"));
+  $("voteSkip").disabled = !canVote;
+
+  if (!isAlive) {
+    $("voteStatus").textContent =
+      "You cannot vote because you have been eliminated.";
+  } else if (isTiedCandidate) {
+    $("voteStatus").textContent =
+      "You are a tied candidate and cannot vote in this round.";
+  } else if (voteConfirmed) {
+    $("voteStatus").textContent =
+      "Your vote is submitted. Select another option anytime before voting ends to change it.";
+  } else {
+    $("voteStatus").textContent = "Select a player or Skip Vote. Your choice is submitted automatically.";
+  }
+}
+
+
+function appendMafiaMessage(item) {
+  const container = $("mafiaMessages");
+  const messageDiv = document.createElement("div");
+  messageDiv.className = "chat-message";
+  const name = document.createElement("strong");
+  const text = document.createElement("span");
+  const time = document.createElement("small");
+  name.textContent = `${item.name}: `;
+  if (item.color) name.style.color = item.color;
+  text.textContent = item.message;
+  time.textContent = item.time;
+  messageDiv.append(name, text, time);
+  container.appendChild(messageDiv);
+  container.scrollTop = container.scrollHeight;
+}
+
+function updateNightPanel(room) {
+  const panel = $("nightActionPanel");
+  const isNight = room.phase === "night";
+  const currentPlayer = room.playerDetails.find(player => player.id === playerId);
+  const isAlive = currentPlayer?.status === "alive";
+  const isMafia = myRole === "mafia";
+  const ability = myNightAbility;
+
+  panel.classList.toggle("hidden", !isNight || !isAlive);
+  $("mafiaChatPanel").classList.add("hidden");
+  if (!isNight || !isAlive) return;
+
+  if (currentNightRound !== room.round) {
+    currentNightRound = room.round;
+    myNightTargetId = null;
+    nightTargetConfirmed = false;
+    mafiaSharedTargetId = null;
+    $("hitmanGuessRole").value = "";
+  }
+
+  if (isMafia) {
+    $("nightActionTitle").textContent = "Mafia Shared Target";
+    $("nightActionInstructions").textContent =
+      "Choose a living player as the shared kill target. Any ordinary Mafia member can change this selection.";
+  } else if (ability) {
+    $("nightActionTitle").textContent = ability.title;
+    $("nightActionInstructions").textContent = ability.instruction;
+  } else {
+    $("nightActionTitle").textContent = "Night";
+    $("nightActionInstructions").textContent =
+      "Your role has no active Night action configured in this implementation yet.";
+  }
+
+  const isHitman = myRole === "hitman";
+  $("hitmanGuessContainer").classList.toggle("hidden", !isNight || !isAlive || !isHitman);
+  const canSelect = (isMafia || Boolean(ability)) && !myNightAbilityDisabled;
+  if (myNightAbilityDisabled) {
+    $("nightActionStatus").textContent = "Your ability has been disabled for this cycle.";
+  }
+  const targets = room.playerDetails
+    .filter(player => player.status === "alive")
+    .map(player => ({ ...player, isYou: player.id === playerId }));
+
+  const selectedId = isMafia ? mafiaSharedTargetId : myNightTargetId;
+  $("nightTargetGrid").classList.toggle("hidden", !canSelect);
+  renderTargetGrid(
+    "nightTargetGrid",
+    canSelect ? targets : [],
+    selectedId,
+    targetId => {
+      if (isMafia) mafiaSharedTargetId = targetId;
+      else myNightTargetId = targetId;
+      nightTargetConfirmed = false;
+      updateNightPanel(room);
+      send({
+        type: isMafia ? "mafia-target" : "night-action",
+        targetId,
+        guessRole: isHitman ? $("hitmanGuessRole").value : undefined,
+      });
+      $("nightActionStatus").textContent = "Submitting target...";
+    },
+    !canSelect
+  );
+
+  if (!canSelect) {
+    $("nightActionStatus").textContent = myNightAbilityDisabled
+      ? "Your ability has been disabled for this cycle."
+      : "No selectable action is available for this role yet.";
+  } else if (nightTargetConfirmed) {
+    $("nightActionStatus").textContent = isMafia
+      ? "Shared Mafia target updated and synchronized with your teammates. Select another player to change it."
+      : "Your action is submitted. Select another player anytime before Night ends to change it.";
+  } else {
+    $("nightActionStatus").textContent = "Select a player to submit your action automatically.";
+  }
+}
+
+function renderMafiaHistory(messages) {
+  $("mafiaMessages").replaceChildren();
+  (messages || []).forEach(appendMafiaMessage);
+}
+
+function updateVotingResults(room) {
+  const panel = $("votingResultsPanel");
+  const results = room.votingResults;
+
+  if (room.phase !== "results" || !results) {
+    panel.classList.add("hidden");
+    return;
+  }
+
+  panel.classList.remove("hidden");
+
+  const outcome = $("votingOutcome");
+  const totalsList = $("votingTotals");
+
+  totalsList.replaceChildren();
+
+  const findPlayerName = id => {
+    const player = room.playerDetails.find(
+      player => player.id === id
+    );
+
+    return player?.name || "Unknown Player";
+  };
+
+  // Explain the result.
+  switch (results.outcome) {
+    case "elimination": {
+      const eliminatedName = findPlayerName(results.eliminatedId);
+
+      outcome.textContent = results.judgeOverride
+        ? `The Judge's decision overrides the normal result. ${eliminatedName} has been eliminated.`
+        : `${eliminatedName} has been eliminated.`;
+
+      break;
+    }
+
+    case "skip":
+      outcome.textContent =
+        "The vote resulted in Skip. Nobody has been eliminated.";
+      break;
+
+    case "tie":
+      outcome.textContent =
+        "The vote is tied. Nobody has been eliminated by this result.";
+      break;
+
+    case "judge_revealed": {
+      const judgeName = findPlayerName(results.revealedJudgeId);
+
+      outcome.textContent =
+        `${judgeName} has been revealed as the Judge. They cannot be eliminated through voting.`;
+
+      break;
+    }
+
+    default:
+      outcome.textContent = "Voting has ended.";
+  }
+
+  // Highlight every player who received the highest number of votes.
+  const totals = results.totals || [];
+  const highestVotes = totals.length
+    ? Math.max(...totals.map(result => result.votes))
+    : 0;
+
+  // Display anonymous vote totals.
+  totals.forEach(result => {
+    const li = document.createElement("li");
+
+    if (result.targetId !== "skip" && result.votes === highestVotes) {
+      li.classList.add("voting-leader");
+    }
+
+    const name = document.createElement("span");
+    name.textContent = result.name;
+
+    const votes = document.createElement("strong");
+    votes.textContent =
+      `${result.votes} vote${result.votes === 1 ? "" : "s"}`;
+
+    li.append(name, votes);
+    totalsList.appendChild(li);
+  });
+}
+
+function updateJudgePanel(room) {
+  const panel = $("judgePanel");
+
+  const currentPlayer = room.playerDetails.find(player => player.id === playerId);
+  const isJudge = myRole === "judge";
+  const isAlive = currentPlayer?.status === "alive";
+  const validPhase = ["voting", "tieVoting"].includes(room.phase);
+
+  if (!isJudge || !isAlive || !validPhase) {
+    panel.classList.add("hidden");
+    return;
+  }
+
+  panel.classList.remove("hidden");
+
+  const eligiblePlayers = room.playerDetails
+    .filter(player => {
+      if (player.status !== "alive") return false;
+      if (
+        room.phase === "tieVoting" &&
+        !(room.tieCandidates || []).includes(player.id)
+      ) return false;
+      return true;
+    })
+    .map(player => ({ ...player, isYou: player.id === playerId }));
+
+  if (
+    myJudgeTargetId !== "skip" &&
+    !eligiblePlayers.some(player => player.id === myJudgeTargetId)
+  ) {
+    myJudgeTargetId = "skip";
+  }
+
+  const isTiedCandidate =
+    room.phase === "tieVoting" &&
+    (room.tieCandidates || []).includes(playerId);
+  const anotherDecisionExists = Boolean(room.judgeAnnouncement);
+  const unavailable =
+    judgeAbilityUsed || isTiedCandidate || anotherDecisionExists;
+
+  renderTargetGrid(
+    "judgeTargetGrid",
+    eligiblePlayers,
+    myJudgeTargetId,
+    targetId => {
+      myJudgeTargetId = targetId;
+      updateJudgePanel(room);
+    },
+    unavailable
+  );
+
+  $("judgeSkip").classList.toggle("selected", myJudgeTargetId === "skip");
+  $("judgeSkip").setAttribute("aria-pressed", String(myJudgeTargetId === "skip"));
+  $("judgeSkip").disabled = unavailable;
+  $("judgeActivate").disabled = unavailable;
+
+  if (judgeAbilityUsed) {
+    $("judgeStatus").textContent =
+      "You have already used your ability this game.";
+  } else if (isTiedCandidate) {
+    $("judgeStatus").textContent =
+      "You cannot use your ability while you are a tied candidate.";
+  } else if (anotherDecisionExists) {
+    $("judgeStatus").textContent =
+      "A Judge has already made a decision this voting phase.";
+  } else {
+    $("judgeStatus").textContent =
+      "Your role will be revealed publicly when you activate this ability.";
+  }
+}
+
+
+  let countdownInterval = null;
+  let currentPhaseEndsAt = null;
+
+function formatPhaseName(phase) {
+  const labels = {
+    night: "Night",
+    discussion: "Discussion",
+    voting: "Voting",
+    results: "Voting Results",
+    tieDiscussion: "Tie Discussion",
+    tieVoting: "Tie Voting",
+  };
+
+  return labels[phase] || "Waiting...";
+}
+
+function updatePhaseDisplay(room) {
+  if (!room.gameStarted || !room.phase || room.gameOver || room.phase === "ended") {
+    if (countdownInterval) clearInterval(countdownInterval);
+    $("phasePanel").classList.add("hidden");
+    $("spectatorPhasePanel").classList.add("hidden");
+    return;
+  }
+
+  $("phasePanel").classList.remove("hidden");
+  $("spectatorPhasePanel").classList.remove("hidden");
+
+  const phaseLabel = formatPhaseName(room.phase);
+  $("phaseName").textContent = phaseLabel;
+  $("roundNumber").textContent = room.round;
+  $("spectatorPhaseName").textContent = phaseLabel;
+  $("spectatorRoundNumber").textContent = room.round;
+
+  currentPhaseEndsAt = room.phaseEndsAt;
+
+  if (countdownInterval) {
+    clearInterval(countdownInterval);
+  }
+
+  function updateCountdown() {
+    const remaining = Math.max(
+      0,
+      Math.ceil((currentPhaseEndsAt - Date.now()) / 1000)
+    );
+
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+
+    const timerText =
+      `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+    $("phaseTimer").textContent = timerText;
+    $("spectatorPhaseTimer").textContent = timerText;
+  }
+
+  updateCountdown();
+  countdownInterval = setInterval(updateCountdown, 250);
+}
 
   function setStatus(message, isError = false) {
     $("status").textContent = message;
     $("status").className = isError ? "error" : "";
+  }
+
+    function renderRoleConfig(room) {
+    const isHost = room.hostId === playerId;
+      
+    // Update the configuration mode selector
+    const roleMode = room.roleMode || "manual";
+
+    $("roleMode").value = roleMode;
+    $("roleMode").disabled = !isHost;
+
+    $("manualRoleConfig").classList.toggle(
+      "hidden",
+      roleMode !== "manual"
+    );
+
+    $("automaticRoleConfig").classList.toggle(
+      "hidden",
+      roleMode !== "automatic"
+    );
+
+    $("roleModeHint").textContent = isHost
+      ? "You can choose between Manual and Automatic Mode."
+      : "Only the host can change the configuration mode.";
+    const container = $("roleGroups");
+
+    container.replaceChildren();
+
+    ROLE_GROUPS.forEach(group => {
+      const section = document.createElement("div");
+      section.className = "role-group";
+
+      const heading = document.createElement("h3");
+      heading.textContent = group.title;
+      section.appendChild(heading);
+
+      const grid = document.createElement("div");
+      grid.className = "role-grid";
+
+      group.roles.forEach(([id, name]) => {
+        const card = document.createElement("div");
+        card.className = "role-card";
+
+        const label = document.createElement("label");
+        label.textContent = name;
+
+        const input = document.createElement("input");
+        input.type = "number";
+        input.min = "0";
+        input.max = String(room.maxPlayers);
+        input.step = "1";
+        input.value = String(room.roleConfig[id] ?? 0);
+        input.disabled = !isHost;
+
+        input.addEventListener("change", () => {
+          const quantity = Math.max(
+            0,
+            Math.min(room.maxPlayers, Math.floor(Number(input.value) || 0))
+          );
+
+          input.value = String(quantity);
+
+          const updatedConfig = {
+            ...room.roleConfig,
+            [id]: quantity,
+          };
+
+          send({
+            type: "set-role-config",
+            roleConfig: updatedConfig,
+          });
+        });
+
+        card.append(label, input);
+        grid.appendChild(card);
+      });
+
+      section.appendChild(grid);
+      container.appendChild(section);
+    });
+
+    const total = room.roleTotal;
+    const players = room.playerCount;
+
+    if (total === players) {
+      $("roleTotal").textContent =
+        `Role pool: ${total} / ${players}. Configuration matches!`;
+    } else if (total < players) {
+      $("roleTotal").textContent =
+        `Role pool: ${total} / ${players}. Add ${players - total} more role(s).`;
+    } else {
+      $("roleTotal").textContent =
+        `Role pool: ${total} / ${players}. Remove ${total - players} role(s).`;
+    }
+
+    if (!isHost) {
+      $("roleTotal").textContent += " Only the host can edit this.";
+    }
+
+    // Update Automatic Mode settings
+    const autoConfig = room.automaticConfig || {
+      mafia: 0,
+      civilian: 0,
+      neutral: 0,
+      helpersEnabled: false,
+    };
+
+    $("autoMafia").value = autoConfig.mafia;
+    $("autoCivilian").value = autoConfig.civilian;
+    $("autoNeutral").value = autoConfig.neutral;
+    $("autoHelpers").checked = autoConfig.helpersEnabled;
+
+    $("autoMafia").disabled = !isHost;
+    $("autoCivilian").disabled = !isHost;
+    $("autoNeutral").disabled = !isHost;
+    $("autoHelpers").disabled = !isHost;
+
+    const autoTotal =
+      autoConfig.mafia +
+      autoConfig.civilian +
+      autoConfig.neutral;
+
+    const difference = room.playerCount - autoTotal;
+
+    if (difference === 0) {
+      $("autoRoleTotal").textContent =
+        `Faction slots: ${autoTotal} / ${room.playerCount}. Configuration matches!`;
+    } else if (difference > 0) {
+      $("autoRoleTotal").textContent =
+        `Faction slots: ${autoTotal} / ${room.playerCount}. ${difference} more slot(s) needed.`;
+    } else {
+      $("autoRoleTotal").textContent =
+        `Faction slots: ${autoTotal} / ${room.playerCount}. Remove ${Math.abs(difference)} slot(s).`;
+    }
+
+    if (!isHost) {
+      $("autoRoleTotal").textContent += " Only the host can edit this.";
+    }
   }
 
   function connect() {
@@ -95,20 +1609,139 @@
     socket.addEventListener("message", event => {
       let data;
       try { data = JSON.parse(event.data); } catch { return; }
-      if (data.type === "error") return setStatus(data.message, true);
+      if (data.type === "error") {
+        setStatus(data.message, true);
+        if (window.latestRoomState?.phase === "night") {
+          $("nightActionStatus").textContent = data.message;
+        }
+        return;
+      }
+
+      // PRIVATE VOTE CONFIRMATION
+if (data.type === "vote-confirmed") {
+  myVoteTargetId = data.targetId;
+  voteConfirmed = true;
+
+  $("voteStatus").textContent =
+    "Your vote has been submitted. You may change it before time expires.";
+}
+
+      if (data.type === "night-state") {
+        myNightAbility = data.ability;
+        myCanUseMafiaChannel = Boolean(data.canUseMafiaChannel);
+        myNightAbilityDisabled = Boolean(data.abilityDisabled);
+        if (data.submittedTargetId) {
+          myNightTargetId = data.submittedTargetId;
+          nightTargetConfirmed = true;
+        }
+        if (window.latestRoomState) { updateGameScreen(window.latestRoomState); updateNightPanel(window.latestRoomState); }
+      }
+      if (data.type === "mafia-night-state") {
+        mafiaSharedTargetId = data.targetId || null;
+        nightTargetConfirmed = Boolean(data.targetId);
+        renderMafiaHistory(data.messages || []);
+        if (window.latestRoomState) updateNightPanel(window.latestRoomState);
+      }
+      if (data.type === "night-action-confirmed") {
+        myNightTargetId = data.targetId;
+        nightTargetConfirmed = true;
+        if (window.latestRoomState) updateNightPanel(window.latestRoomState);
+      }
+      if (data.type === "mafia-target-confirmed") {
+        mafiaSharedTargetId = data.targetId;
+        nightTargetConfirmed = true;
+        if (window.latestRoomState) updateNightPanel(window.latestRoomState);
+      }
+      if (data.type === "mafia-message") appendMafiaMessage(data.message);
+      // JUDGE ABILITY CONFIRMATION
+  if (data.type === "judge-decision-confirmed") {
+    judgeAbilityUsed = true;
+
+    $("judgeStatus").textContent =
+      "Your decision has been submitted. Your role is now public.";
+  }
+      if (data.type === "ghost-history") {
+  $("ghostMessages").replaceChildren();
+
+  data.messages.forEach(appendGhostMessage);
+}
+
+if (data.type === "ghost-message") {
+  appendGhostMessage(data.message);
+}
+      if (data.type === "role-assigned") {
+        hasEnteredGame = false;
+        myRole = data.role;
+        myFaction = data.faction;
+        judgeAbilityUsed = false;
+        myJudgeTargetId = "skip";
+        myNightAbility = null;
+        myCanUseMafiaChannel = false;
+        myNightTargetId = null;
+        nightTargetConfirmed = false;
+        currentNightRound = null;
+        mafiaSharedTargetId = null;
+  const roleName =
+    ROLE_GROUPS.flatMap(group => group.roles)
+      .find(([id]) => id === data.role)?.[1] || data.role;
+
+  const factionNames = {
+    mafia: "Mafia Team",
+    civilian: "Civilian",
+    neutral: "Neutral",
+  };
+
+  $("assignedRole").textContent = roleName;
+  $("assignedFaction").textContent =
+    factionNames[data.faction] || data.faction;
+  $("roleCardName").textContent = roleName;
+  $("roleCardFaction").textContent = factionNames[data.faction] || data.faction;
+
+  $("roleReveal").classList.remove("hidden");
+  $("lobbyScreen").classList.add("hidden");
+  $("gameScreen").classList.add("hidden");
+}
       if (data.type === "joined") {
         joined = true;
+        playerId = data.playerId;
+
         $("entry").classList.add("hidden");
-        $("game").classList.remove("hidden");
         $("roomCode").textContent = data.roomCode;
         setStatus("You joined the room.");
       }
       if (data.type === "room-update") {
-        $("playerCount").textContent = `(${data.players.length})`;
+        const gameWasAlreadyStarted = Boolean(window.latestRoomState?.gameStarted);
+        window.latestRoomState = data;
+        if (data.gameStarted && !gameWasAlreadyStarted) setStatus("");
+        $("playerCount").textContent =
+          `(${data.playerCount} / ${data.maxPlayers})`;
         $("players").replaceChildren();
-        data.players.forEach(name => {
+
+        data.playerDetails.forEach(player => {
           const li = document.createElement("li");
-          li.textContent = name;
+          li.className = "player-row";
+
+          const name = document.createElement("span");
+          name.textContent = player.name;
+
+          li.appendChild(name);
+
+          if (player.isHost) {
+            const badge = document.createElement("span");
+            badge.className = "host-badge";
+            badge.textContent = "HOST";
+
+            li.appendChild(badge);
+          }
+
+          if (player.id === playerId) {
+            const you = document.createElement("span");
+            you.className = "muted";
+            you.textContent = "(You)";
+
+            li.appendChild(you);
+          }
+
           $("players").appendChild(li);
         });
         $("messages").replaceChildren();
@@ -117,10 +1750,53 @@
           p.className = "message";
           const strong = document.createElement("strong");
           strong.textContent = `${item.name} (${item.time}): `;
+          if (item.color) strong.style.color = item.color;
           p.append(strong, document.createTextNode(item.message));
           $("messages").appendChild(p);
         });
         $("messages").scrollTop = $("messages").scrollHeight;
+
+        // Update lobby settings
+        const isHost = data.hostId === playerId;
+        const playerLimit = $("playerLimit");
+
+        playerLimit.value = String(data.maxPlayers);
+        playerLimit.disabled = !isHost;
+
+        $("settingsHint").textContent = isHost
+          ? "You are the host. You can change the player limit."
+          : "Only the host can change the player limit.";
+
+        // Prevent selecting a limit below the current player count.
+        Array.from(playerLimit.options).forEach(option => {
+          option.disabled = Number(option.value) < data.playerCount;
+        });
+        
+        renderRoleConfig(data);
+        updateGameScreen(data);
+        updatePhaseDisplay(data);
+
+        updateTieCandidatesPanel(data);
+        updateJudgePanel(data);
+        updateJudgeAnnouncement(data);
+
+        updateVotingPanel(data);
+        updateNightPanel(data);
+        updateVotingResults(data);
+
+        $("startGame").disabled =
+  data.hostId !== playerId || data.gameStarted;
+
+$("startGame").classList.toggle(
+  "hidden",
+  data.gameStarted
+);
+
+$("startGameHint").textContent = data.gameStarted
+  ? "The game has started."
+  : data.hostId === playerId
+    ? "You are the host. Start when everyone is ready."
+    : "Waiting for the host to start the game.";
       }
     });
   }
@@ -128,7 +1804,7 @@
   function send(payload) {
     if (socket && socket.readyState === WebSocket.OPEN) {
       socket.send(JSON.stringify(payload));
-    } else {
+    } else {  
       setStatus("Not connected yet. Please wait or refresh.", true);
     }
   }
@@ -144,11 +1820,134 @@
     send({ type: "chat", message: $("chatInput").value });
     $("chatInput").value = "";
   });
+  // PUBLIC DISCUSSION CHAT
+function sendDiscussionMessage() {
+  const message = $("discussionInput").value.trim();
+
+  if (!message) return;
+
+  send({
+    type: "chat",
+    message
+  });
+
+  $("discussionInput").value = "";
+}
+
+$("discussionSend").addEventListener("click", sendDiscussionMessage);
+
+$("discussionInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    sendDiscussionMessage();
+  }
+});
+  function sendMafiaMessage() {
+    const message = $("mafiaInput").value.trim();
+    if (!message) return;
+    send({ type: "mafia-chat", message });
+    $("mafiaInput").value = "";
+  }
+
+  $("mafiaSend").addEventListener("click", sendMafiaMessage);
+  $("mafiaInput").addEventListener("keydown", event => {
+    if (event.key === "Enter") sendMafiaMessage();
+  });
+
+  $("ghostSend").addEventListener("click", () => {
+  send({
+    type: "ghost-chat",
+    message: $("ghostInput").value,
+  });
+
+  $("ghostInput").value = "";
+});
+
+$("ghostInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") $("ghostSend").click();
+});
   $("chatInput").addEventListener("keydown", event => {
     if (event.key === "Enter") $("send").click();
   });
 
   connect();
+
+  $("roleMode").addEventListener("change", () => {
+    send({
+      type: "set-role-mode",
+      roleMode: $("roleMode").value,
+    });
+  });
+
+  function updateAutomaticConfig() {
+    send({
+      type: "set-automatic-config",
+      automaticConfig: {
+        mafia: Number($("autoMafia").value),
+        civilian: Number($("autoCivilian").value),
+        neutral: Number($("autoNeutral").value),
+        helpersEnabled: $("autoHelpers").checked,
+      },
+    });
+  }
+
+  ["autoMafia", "autoCivilian", "autoNeutral", "autoHelpers"].forEach(id => {
+    $(id).addEventListener("change", updateAutomaticConfig);
+  });
+
+  $("playerLimit").addEventListener("change", () => {
+    send({
+      type: "set-player-limit",
+      maxPlayers: Number($("playerLimit").value)
+    });
+  });
+
+  $("startGame").addEventListener("click", () => {
+  send({ type: "start-game" });
+});
+
+$("enterGame").addEventListener("click", () => {
+  hasEnteredGame = true;
+  $("roleReveal").classList.add("hidden");
+  $("gameScreen").classList.remove("hidden");
+});
+
+$("roleCardButton").addEventListener("click", () => {
+  $("roleCardModal").classList.toggle("hidden");
+});
+
+$("roleCardClose").addEventListener("click", () => {
+  $("roleCardModal").classList.add("hidden");
+});
+
+$("judgeSkip").addEventListener("click", () => {
+  myJudgeTargetId = "skip";
+  if (window.latestRoomState) updateJudgePanel(window.latestRoomState);
+});
+
+$("judgeActivate").addEventListener("click", () => {
+  const targetId = myJudgeTargetId;
+  const targetName = targetId === "skip"
+    ? "Skip"
+    : window.latestRoomState?.playerDetails.find(player => player.id === targetId)?.name || "Unknown";
+
+  $("judgeStatus").textContent =
+    `Submitting your decision for ${targetName}...`;
+
+  send({
+    type: "judge-decision",
+    targetId,
+  });
+});
+
+// NIGHT ACTIONS AND VOTING SUBMIT AUTOMATICALLY WHEN A TARGET IS SELECTED.
+
+$("voteSkip").addEventListener("click", () => {
+  myVoteTargetId = "skip";
+  voteConfirmed = false;
+  if (window.latestRoomState) updateVotingPanel(window.latestRoomState);
+  send({ type: "submit-vote", targetId: "skip" });
+  $("voteStatus").textContent = "Submitting Skip Vote...";
+});
 </script>
 </body>
 </html>

@@ -458,8 +458,22 @@ const NARRATIVES = {
     "{name}, the Snitch, was voted out, and is whispering a final confession.",
   ],
   snitchReveal: [
-    "With their last words, the Snitch pointed a finger: {target} is the {role}.",
-    "A dying confession echoes through the square: {target} is the {role}.",
+    "With their last words, the Snitch pointed a finger: {target} stands with the {faction}.",
+    "A dying confession echoes through the square: {target} belongs to the {faction}.",
+  ],
+  survivorLastStanding: [
+    "The smoke clears over a town in ruins. Family and citizens alike are gone, and {name}, the Survivor, is the last one standing amidst the chaos.",
+    "When the dust settled, nobody else was left on either side. {name}, the Survivor, outlasted them all.",
+    "Every side bled out, but {name} the Survivor kept breathing. Last one standing amidst the chaos, theirs is the only victory left.",
+  ],
+  survivorTale: [
+    "Shared victory: {name}, the Survivor, lived to tell the tale.",
+    "Against all odds, {name} the Survivor made it out alive and shares the victory.",
+    "{name}, the Survivor, slipped through the chaos and walks away with the winners.",
+  ],
+  snitchShare: [
+    "{name}, the Snitch, bet on the right side and shares the victory.",
+    "{name}, the Snitch, pointed the finger at a winner and shares the win.",
   ],
   snitchFinal: [
     "{name}, the Snitch, was silenced by the vote.",
@@ -754,6 +768,18 @@ function findDeceiverFor(room, target) {
 
 // Completes a voted-out Snitch's elimination (with or without a final reveal).
 // Returns true if the game ended.
+function factionLabel(faction) {
+  return (
+    { mafia: "Mafia", civilian: "Citizens", neutral: "Neutrals" }[faction] ||
+    "town"
+  );
+}
+
+function joinNames(names) {
+  if (names.length <= 1) return names.join("");
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
 function finalizePendingSnitch(room, revealTargetId) {
   const snitch = room.players.get(room.pendingSnitchId);
   room.pendingSnitchId = null;
@@ -765,11 +791,17 @@ function finalizePendingSnitch(room, revealTargetId) {
     revealTarget.status === "alive" &&
     revealTarget.id !== snitch.id
   ) {
+    // Only the faction is revealed, and the chosen player's win becomes the Snitch's win.
+    snitch.snitchTargetId = revealTarget.id;
+    send(snitch.socket, {
+      type: "snitch-bound",
+      targetName: revealTarget.name,
+    });
     addPublicAnnouncement(
       room,
       narrate("snitchReveal", {
         target: revealTarget.name,
-        role: getRoleLabel(revealTarget.role),
+        faction: factionLabel(revealTarget.faction),
       }),
     );
   }
@@ -1068,7 +1100,7 @@ function getNightIdleReason(role, room, player) {
     jester:
       "The Jester has no Night action. Your goal is to get voted out during the day.",
     snitch:
-      "The Snitch has no Night action. If you are voted out, you will get one last chance to expose a player.",
+      "The Snitch has no Night action. If you are voted out, you will choose a player to expose, and their win becomes your win. If you never snitch, you cannot win.",
     survivor:
       "The Survivor has no Night action. Just stay alive until the game ends.",
     deceiver:
@@ -1307,6 +1339,7 @@ function resolveNight(room) {
     robber.witchCurseTargetId = null;
     robber.deceiverTargetId = null;
     robber.deceiverMissionFailed = false;
+    robber.snitchTargetId = null;
     robber.revenantPendingRevival = false;
     robber.revenantRevived = false;
     robber.nurseInherited = false;
@@ -1318,6 +1351,7 @@ function resolveNight(room) {
     victim.revenantPendingRevival = false;
     victim.witchCurseTargetId = null;
     victim.deceiverTargetId = null;
+    victim.snitchTargetId = null;
     send(victim.socket, {
       type: "role-stripped",
       role: victim.role,
@@ -1876,30 +1910,64 @@ function resolveNight(room) {
 function endGame(room, winningFaction, reason, soleWinnerId = null) {
   if (room.gameOver) return;
   if (room.phaseTimer) clearTimeout(room.phaseTimer);
-  const winners = [...room.players.values()]
-    .filter((player) => {
-      if (soleWinnerId) return player.id === soleWinnerId;
-      // Survivor shares any victory, but only while alive.
-      if (player.role === "survivor") return player.status === "alive";
-      // Role-specific Neutrals: Jester and Snitch win with Citizens. Deceiver never shares a faction win.
-      // An unstolen Grave Robber (roleless Neutral) cannot win.
-      if (player.faction === "neutral")
-        return (
-          winningFaction === "civilian" &&
-          ["jester", "snitch"].includes(player.role)
-        );
-      return player.faction === winningFaction;
-    })
-    .map((player) => player.id);
+  const players = [...room.players.values()];
+  const winnerSet = new Set(
+    players
+      .filter((player) => {
+        if (soleWinnerId) return [].concat(soleWinnerId).includes(player.id);
+        // Survivor shares any faction victory, but only while alive.
+        if (player.role === "survivor") return player.status === "alive";
+        // Neutrals never share a faction win on their own: the Jester only wins when voted out,
+        // the Deceiver only through its target, an unstolen Grave Robber cannot win, and a Snitch
+        // only wins together with the player they snitched on (handled below).
+        if (player.faction === "neutral") return false;
+        return player.faction === winningFaction;
+      })
+      .map((player) => player.id),
+  );
+
+  // A Snitch wins whenever the player they snitched on wins, including solo
+  // victories such as the Jester's or the Deceiver's (a shared victory).
+  const boundSnitches = players.filter(
+    (player) =>
+      player.role === "snitch" &&
+      player.snitchTargetId &&
+      winnerSet.has(player.snitchTargetId),
+  );
+  boundSnitches.forEach((snitch) => winnerSet.add(snitch.id));
+
+  // Surviving Survivors share Citizen and Mafia wins, never solo wins.
+  const survivors = soleWinnerId
+    ? []
+    : players.filter(
+        (player) => player.role === "survivor" && winnerSet.has(player.id),
+      );
+
+  const extras = [];
+  if (survivors.length)
+    extras.push(
+      narrate("survivorTale", {
+        name: joinNames(survivors.map((player) => player.name)),
+      }),
+    );
+  if (boundSnitches.length)
+    extras.push(
+      narrate("snitchShare", {
+        name: joinNames(boundSnitches.map((player) => player.name)),
+      }),
+    );
+  const fullReason = [reason, ...extras].join(" ");
+
   room.gameOver = {
     winningFaction,
-    reason,
+    reason: fullReason,
     soleWinnerId,
-    winnerIds: winners,
+    winnerIds: [...winnerSet],
+    sharedVictory: extras.length > 0,
   };
   room.phase = "ended";
   room.phaseEndsAt = null;
-  addPublicAnnouncement(room, reason);
+  addPublicAnnouncement(room, fullReason);
   broadcast(room);
 }
 
@@ -1993,6 +2061,29 @@ function evaluateVictory(room) {
     !livingSniper &&
     !pendingRevenant
   ) {
+    // Every Citizen and Mafia-side player is dead and only Neutrals remain. If none of them
+    // could win along with the Citizens, the Survivor wins alone as the last one standing.
+    const survivors = living.filter((player) => player.role === "survivor");
+    const teamPlayersAlive = living.some(
+      (player) => player.faction === "mafia" || player.faction === "civilian",
+    );
+    const canWinWithCitizens = living.some(
+      (player) =>
+        player.role === "snitch" &&
+        player.snitchTargetId &&
+        room.players.get(player.snitchTargetId)?.faction === "civilian",
+    );
+    if (survivors.length && !teamPlayersAlive && !canWinWithCitizens) {
+      endGame(
+        room,
+        "neutral",
+        narrate("survivorLastStanding", {
+          name: joinNames(survivors.map((player) => player.name)),
+        }),
+        survivors.map((player) => player.id),
+      );
+      return true;
+    }
     endGame(room, "civilian", narrate("civilianWin"));
     return true;
   }
@@ -2875,6 +2966,7 @@ wss.on("connection", (socket) => {
         player.deceiverTargetId = null;
         player.deceiverMissionFailed = false;
         player.graveRobberUsed = false;
+        player.snitchTargetId = null;
         player.nurseInherited = false;
 
         send(player.socket, {
@@ -2992,6 +3084,7 @@ wss.on("connection", (socket) => {
           "deceiverTargetId",
           "deceiverMissionFailed",
           "graveRobberUsed",
+          "snitchTargetId",
           "nurseInherited",
         ])
           delete player[key];

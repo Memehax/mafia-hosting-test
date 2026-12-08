@@ -83,15 +83,6 @@
   color: #ff9b9b;
 }
 
-.test-eliminate {
-  width: auto;
-  margin: 0;
-  padding: 5px 9px;
-  font-size: 11px;
-  background: #422c35;
-  color: #ffb0b0;
-}
-
   .host-badge {
     font-size: 11px;
     color: #aab5ff;
@@ -327,7 +318,19 @@
   font-size: 11px;
   margin-left: 5px;
 }
-    .round-divider {
+    .snitch-choice-button {
+  min-height: 48px;
+  margin-top: 0;
+  background: #30394b;
+  color: #eef1f8;
+  border: 1px solid #596582;
+}
+.snitch-choice-button:focus-visible {
+  outline: 2px solid #aab5ff;
+  outline-offset: 2px;
+}
+
+.round-divider {
       text-align: center;
       color: #8e9ab0;
       font-size: 12px;
@@ -384,6 +387,242 @@
       margin: 0;
       border-radius: 50%;
     }
+
+    .role-reveal-screen { margin-top:20px; }
+    .player-role-card { --faction-color:#7889f5; width:100%; max-width:560px; margin:0 auto; padding:22px; background:#101520; border:1px solid #3b465c; border-radius:18px; box-shadow:0 16px 42px #0005; }
+    .role-card-topline { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .faction-badge { display:inline-flex; width:max-content; border-radius:999px; padding:7px 13px; color:#fff; background:var(--faction-color); font-size:12px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; }
+    .role-details-trigger { width:auto; margin:0; padding:8px 11px; border-radius:9px; background:#30394b; color:#eef1f8; font-size:12px; }
+    .role-portrait-wrap {
+      width: 100%;
+      height: 500px;
+      margin: 18px 0 14px;
+      border: 1px solid #30394b;
+      border-radius: 13px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #1c2638, #101520);
+      display: grid;
+      place-items: center;
+    }
+
+    .role-portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .role-portrait-fallback { color:#8995aa; font-size:13px; text-align:center; padding:16px; }
+    .role-card-name { margin:0; font-size:30px; line-height:1.15; }
+    .role-card-category { margin:6px 0 0; color:#aab4c7; font-size:13px; }
+    .role-card-divider { border:0; border-top:1px solid #3b465c; margin:20px 0; }
+    .role-card-section-label { margin:0 0 7px; color:#8f9bb2; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1.1px; }
+    .role-card-description,.role-ability-description { margin:0; line-height:1.6; color:#e0e6f2; }
+    .role-ability-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:20px 0 8px; }
+    .role-ability-name { margin:0; font-size:19px; }
+    .ability-type-badge { flex:0 0 auto; padding:5px 9px; border:1px solid #596582; border-radius:999px; color:#cbd3e2; font-size:11px; font-weight:700; text-align:right; }
+    .role-win-condition { margin-top:20px; padding:14px; border-radius:12px; background:#1d2938; border-left:3px solid var(--faction-color); }
+    .role-win-condition p:last-child { margin:0; line-height:1.55; }
+    .role-private-note { text-align:center; margin:12px 0 0; }
+    .role-card-overlay { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:22px; background:#05070bd9; overflow-y:auto; }
+    .role-card-overlay.hidden { display:none !important; }
+    .role-card-overlay .player-role-card { max-height:calc(100vh - 44px); overflow-y:auto; }
+    .role-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .role-card-dismiss {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid #596582;
+      border-radius: 9px;
+      background: #30394b;
+      color: #eef1f8;
+      font-size: 21px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .role-details-panel { margin-top:18px; padding-top:16px; border-top:1px solid #3b465c; }
+    .role-detail-row { padding:10px 0; border-bottom:1px solid #263044; }
+    .role-detail-row:last-child { border-bottom:0; }
+    .role-detail-label { margin:0 0 5px; color:#9ba8bf; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.7px; }
+    .role-detail-value { margin:0; color:#e0e6f2; font-size:13px; line-height:1.55; white-space:pre-wrap; }
+    @media(max-width:520px) {
+      .player-role-card { padding: 17px; }
+      .role-portrait-wrap { height: 360px; }
+      .role-card-name { font-size: 25px; }
+      .role-card-overlay {
+        padding: 14px;
+        align-items: flex-start;
+      }
+      .role-card-overlay .player-role-card {
+        margin: 10px auto;
+        max-height: none;
+      }
+    }
+  
+    /* ROLE CODEX */
+
+.role-codex-button {
+  width: 100%;
+  margin-top: 12px;
+  background: #30394b;
+  color: #eef1f8;
+  border: 1px solid #596582;
+}
+
+.lobby-topbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.leave-room-button {
+  width: auto;
+  padding: 9px 16px;
+  background: #492c35;
+  border: 1px solid #8a4655;
+  color: #ffdce2;
+}
+
+.role-codex-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #05070bdc;
+  overflow-y: auto;
+}
+
+.role-codex-overlay.hidden {
+  display: none !important;
+}
+
+.role-codex-window {
+  width: 100%;
+  max-width: 750px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 22px;
+  border: 1px solid #3b465c;
+  border-radius: 16px;
+  background: #151c29;
+  color: #eef1f8;
+}
+
+.role-codex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.role-codex-header h2 {
+  margin: 0 0 5px;
+}
+
+.role-codex-header p {
+  margin: 0;
+}
+
+.role-codex-close {
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  font-size: 23px;
+}
+
+.role-codex-faction {
+  margin-top: 22px;
+}
+
+.role-codex-faction h3 {
+  margin: 0 0 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #3b465c;
+  font-size: 19px;
+}
+
+.role-codex-category {
+  margin: 15px 0 8px;
+  color: #9ba8bf;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.role-codex-role-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.role-codex-role {
+  width: 100%;
+  margin: 0;
+  padding: 11px;
+  text-align: left;
+  background: #222c3d;
+  border: 1px solid #3b465c;
+  color: #eef1f8;
+}
+
+.role-codex-role:hover {
+  background: #303d53;
+  border-color: #7889f5;
+}
+
+#roleCodexBack {
+  width: auto;
+  margin-bottom: 18px;
+}
+
+@media(max-width:520px) {
+  .role-codex-overlay {
+    padding: 10px;
+    align-items: flex-start;
+  }
+
+  .role-codex-window {
+    padding: 16px;
+    max-height: 95vh;
+  }
+
+  .role-codex-role-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+    #roleConfigPanel { position: relative; }
+    .info-button {
+      position: absolute; top: 14px; right: 14px; width: 26px; height: 26px; min-width: 26px;
+      padding: 0; margin: 0; border-radius: 50%; font-size: 13px; font-weight: 800; line-height: 1;
+      display: grid; place-items: center; background: #30394b; color: #eef1f8; border: 1px solid #596582;
+    }
+    .info-box {
+      margin-top: 12px; padding: 12px; background: #20283d; border: 1px solid #596582;
+      border-radius: 10px; font-size: 13px; line-height: 1.7; color: #cbd3e2; white-space: pre-line;
+    }
+    .confirm-card {
+      width: 100%; max-width: 360px; padding: 22px; background: #191e2a; border: 1px solid #3b465c;
+      border-radius: 16px; box-shadow: 0 16px 42px #0008; text-align: center;
+    }
+    .confirm-card h2 { margin: 0 0 8px; }
+    .confirm-card .row { margin-top: 16px; }
+    .confirm-card .confirm-leave { background: #8a4655; color: #fff; }
+    .role-codex-faction.faction-mafia h3 { color: #ff5a5f; border-bottom-color: #ff5a5f66; }
+    .role-codex-faction.faction-civilian h3 { color: #4c9aff; border-bottom-color: #4c9aff66; }
+    .role-codex-faction.faction-neutral h3 { color: #b07cff; border-bottom-color: #b07cff66; }
   </style>
 </head>
 <body>
@@ -393,11 +632,8 @@
     <p class="sub">A tiny room and live-chat prototype. This is only to test whether multiple devices can communicate through the hosted server.</p>
   </div>
   <button id="roleCardButton" class="role-card-button hidden" type="button" aria-label="Show my role card" title="Show my role">▣</button>
-  <div id="roleCardModal" class="role-card-modal hidden">
-    <button id="roleCardClose" class="role-card-close secondary" type="button" aria-label="Close role card">×</button>
-    <h2 id="roleCardName">Your Role</h2>
-    <p id="roleCardFaction" class="muted"></p>
-    <p class="muted">This is your private role. Do not show it to other players.</p>
+  <div id="roleCardModal" class="role-card-overlay hidden" role="dialog" aria-modal="true" aria-label="Your role card">
+    <div id="gameRoleCard"></div>
   </div>
 
   <section id="entry">
@@ -407,6 +643,9 @@
       <button id="create">Create a room</button>
       <button id="showJoin" class="secondary">Join a room</button>
     </div>
+    <button id="openRoleCodex" class="secondary role-codex-button">
+      ✦ Role Codex
+    </button>
     <div id="joinArea" class="hidden">
       <label for="roomCodeInput">Room code</label>
       <input id="roomCodeInput" maxlength="5" placeholder="ABCDE">
@@ -414,17 +653,57 @@
     </div>
   </section>
 
-    <div id="roleReveal" class="panel hidden">
-      <h2>Your Role</h2>
-      <h1 id="assignedRole"></h1>
-      <p id="assignedFaction" class="muted"></p>
-      <p class="muted">
-        This is your private role. Do not show it to other players.
-      </p>
+  <div id="leaveConfirmModal" class="role-card-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="leaveConfirmTitle">
+    <div class="confirm-card">
+      <h2 id="leaveConfirmTitle">Leave this lobby?</h2>
+      <p class="muted">Are you sure you want to leave? You will need the room code to join again.</p>
+      <div class="row">
+        <button id="leaveStay" class="secondary" type="button">Stay</button>
+        <button id="leaveConfirm" class="confirm-leave" type="button">Leave Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="roleCodexModal" class="role-codex-overlay hidden">
+    <div class="role-codex-window">
+
+      <div class="role-codex-header">
+        <div>
+          <h2 id="roleCodexTitle">✦ Role Codex</h2>
+          <p id="roleCodexSubtitle" class="muted">
+            Browse the roles and discover their abilities.
+          </p>
+        </div>
+
+        <button id="closeRoleCodex" class="secondary role-codex-close">
+          ×
+        </button>
+      </div>
+
+      <button id="roleCodexBack" class="secondary hidden">
+        ← Back to Role Codex
+      </button>
+
+      <div id="roleCodexList"></div>
+
+      <div id="roleCodexCard" class="hidden"></div>
+
+    </div>
+  </div>
+
+    <div id="roleReveal" class="role-reveal-screen hidden">
+      <div id="initialRoleCard"></div>
       <button id="enterGame">Continue to Game</button>
+      <p class="muted role-private-note">This is your private role. Do not show it to other players.</p>
     </div>
 
     <div id="lobbyScreen" class="hidden">
+    
+    <div class="lobby-topbar">
+      <button id="leaveRoomButton" class="secondary leave-room-button">
+        ← Leave Lobby
+      </button>
+    </div>
 
     <div class="panel">
       <div class="muted">ROOM CODE</div>
@@ -464,10 +743,13 @@
       <h2>Role Configuration</h2>
 
       <label for="roleMode">Configuration Mode</label>
-        <select id="roleMode">
-          <option value="manual">Manual Mode</option>
-          <option value="automatic">Automatic Mode</option>
-        </select>
+      <button type="button" id="roleModeInfoButton" class="info-button" aria-label="How does this mode work?" aria-expanded="false" title="How does this mode work?">i</button>
+      <select id="roleMode">
+        <option value="automatic">Automatic Mode</option>
+        <option value="manual">Manual Mode</option>
+      </select>
+
+      <div id="roleModeInfo" class="info-box hidden"></div>
 
         <p id="roleModeHint" class="muted">
           Choose each individual role and its quantity.
@@ -491,8 +773,8 @@
             </div>
 
             <div class="role-card">
-              <label for="autoCivilian">Civilians</label>
-              <input id="autoCivilian" type="number" min="0" max="16" value="0">
+              <label for="autoCitizen">Citizens</label>
+              <input id="autoCitizen" type="number" min="0" max="16" value="0">
             </div>
 
             <div class="role-card">
@@ -510,6 +792,10 @@
         </div>
         <button id="startGame">Start Game</button>
         <p id="startGameHint" class="muted"></p>
+
+        <button id="openRoleCodexLobby" class="secondary role-codex-button">
+          ✦ Role Codex
+        </button>
     </div>
 
     <div class="panel">
@@ -528,11 +814,22 @@
     <p id="gameOverReason"></p>
     <h3>Final Roles</h3>
     <ul id="finalRoleList"></ul>
+    <button id="returnToLobbyButton" class="hidden" type="button">Return Everyone to Lobby</button>
+    <p id="returnToLobbyHint" class="muted"></p>
   </div>
+  <div class="panel hidden" id="snitchChoicePanel">
+    <h2>Snitch's Last Reveal</h2>
+    <p class="muted">You were voted out. Choose one living player. Their role will be revealed publicly.</p>
+    <div id="snitchChoiceGrid" class="target-grid" aria-label="Players whose roles can be revealed"></div>
+    <p id="snitchChoiceStatus" class="muted" aria-live="polite"></p>
+  </div>
+
   <div class="panel" id="phasePanel">
     <h2 id="phaseName">Waiting...</h2>
-    <p class="muted">Round <span id="roundNumber">0</span></p>
+    <p class="muted" id="roundLabel">Round 0 (Night)</p>
     <h1 id="phaseTimer">00:00</h1>
+    <button id="discussionSkipButton" class="hidden" type="button">Skip Discussion</button>
+    <p id="discussionSkipStatus" class="muted hidden"></p>
   </div>
 
   <!-- VOTING PANEL -->
@@ -649,7 +946,7 @@
 
   <div class="panel" id="spectatorPhasePanel">
     <h2 id="spectatorPhaseName">Waiting...</h2>
-    <p class="muted">Round <span id="spectatorRoundNumber">0</span></p>
+    <p class="muted" id="spectatorRoundLabel">Round 0 (Night)</p>
     <h1 id="spectatorPhaseTimer">00:00</h1>
   </div>
 
@@ -686,7 +983,251 @@
 </main>
 <script>
   const $ = id => document.getElementById(id);
-    const ROLE_GROUPS = [
+  const ROLE_CARD_DATA = {"mafia": {"name": "Mafia", "faction": "mafia", "category": "Mafia", "portrait": "Mafia.png", "alt": "Mafia Portrait", "description": "Blood-sworn to the family, they meet in the dark each night and agree on one name to wipe from town.", "abilityName": "Nightly Hit", "abilityType": "Active", "abilityDescription": "Ordinary Mafia share one kill target per Night. Anyone on the team can change it, and the latest pick is final.", "winCondition": "Wins when the Mafia team reaches at least half of the living players.", "details": {"Effect Category": "Attack", "Activation Phase": "Night", "Activation Timing": "During the Night phase, while the Night timer is active.", "Target Rules": "Any living player", "Target Count": "1 (shared by all ordinary Mafia)", "Usage Limit": "Repeatable; the shared target can be changed during the Night.", "Cooldown": "", "Restrictions": "Doctor protection or Soldier survival can stop the kill. No target chosen = no kill.", "Special Conditions": "The latest selection becomes the shared target. Mafia may target any player, including other Mafia."}}, "spy": {"name": "Spy", "faction": "mafia", "category": "Helper", "portrait": "Spy.png", "alt": "Spy Portrait", "description": "A shadow in every window. Each night, they peek into one player's life to learn their true role, and may stumble onto the family they're hunting for.", "abilityName": "Eyes in the Dark", "abilityType": "Active", "abilityDescription": "Privately learn one living player's exact role. A Forger-concealed target shows as a random Citizen role.", "winCondition": "Wins when the Mafia team wins (reaches at least half of the living players), whether or not they have met the Mafia.", "details": {"Effect Category": "Information", "Activation Phase": "Night", "Activation Timing": "Every night", "Target Rules": "One living player. Learns their exact role (subject to Forger concealment).", "Target Count": "1", "Usage Limit": "Unlimited", "Cooldown": "", "Restrictions": "Cannot inspect eliminated players. Spy info stays private from unconnected Helpers.", "Special Conditions": "An unmet Helper meets the Mafia only by interacting with an ordinary Mafia member or a Met Helper. Two unmet Helpers who find each other get nothing but the role info. This is the model for other find-the-Mafia Helpers."}}, "sniper": {"name": "Sniper", "faction": "mafia", "category": "Helper", "portrait": "Sniper.png", "alt": "Sniper Portrait", "description": "A patient marksman waiting for the call. They hunt for the family each night; once every ordinary Mafia is gone, they shoot freely, past any defense.", "abilityName": "Deadeye", "abilityType": "Active / Conditional", "abilityDescription": "Tries to make contact with the Mafia each Night. Once all ordinary Mafia are gone, can shoot one player per Night, bypassing Doctor, Soldier and Martyrdom.", "winCondition": "Wins when the Mafia team wins (reaches at least half of the living players), whether or not they have met the Mafia.", "details": {"Effect Category": "Meeting / Attack", "Activation Phase": "Night", "Activation Timing": "Contact attempts while ordinary Mafia live. Shooting unlocks once all ordinary Mafia are eliminated.", "Target Rules": "Contact: one living player. Shooting: any one living player.", "Target Count": "1 per night", "Usage Limit": "Contact attempts are repeatable. The shooting ability is repeatable, limited to one shot per Night.", "Cooldown": "", "Restrictions": "Does not count toward parity. While unmet, the Mafia cannot win by parity.", "Special Conditions": "Meets the Mafia the same way as the Spy (ordinary Mafia or a Met Helper). The game does not end while the Sniper lives, even if unmet."}}, "revenant": {"name": "Revenant", "faction": "mafia", "category": "Helper", "portrait": "Revenant.png", "alt": "Revenant Portrait", "description": "Death is only a pause. They listen to the dead's secrets, then claw their way back a day later to rejoin the family.", "abilityName": "Second Life", "abilityType": "Conditional / Passive", "abilityDescription": "When eliminated, the Revenant automatically revives on the following day. While eliminated, they can interact with other eliminated players and observe Night discussions. Their role is publicly revealed upon revival.", "winCondition": "Wins with the Mafia. If the Mafia wins, the Revenant wins regardless of whether they have revived or met the Mafia.", "details": {"Effect Category": "Revival / Information / Meeting", "Activation Phase": "Night (death) / Day (revival)", "Activation Timing": "Triggers on death; revives on the next day", "Target Rules": "None (self)", "Target Count": "0", "Usage Limit": "Once per game.", "Cooldown": "", "Restrictions": "Observation only applies while dead and before revival.", "Special Conditions": "Role is announced once revived. Meets the Mafia when revived."}}, "hitman": {"name": "Hitman", "faction": "mafia", "category": "Helper", "portrait": "Hitman.png", "alt": "Hitman Portrait", "description": "A contract killer who needs only the right name. Guess a player's exact role at night and they fall, no questions asked.", "abilityName": "Deadly Guess", "abilityType": "Active", "abilityDescription": "The Hitman selects one living player and guesses their exact role. If the guess is correct, the target is attacked independently of the Mafia's shared kill. If the guess is incorrect, nothing happens.", "winCondition": "Wins when the Mafia team wins (reaches at least half of the living players), whether or not they have met the Mafia.", "details": {"Effect Category": "Attack / Meeting", "Activation Phase": "Night", "Activation Timing": "Every night", "Target Rules": "Select one living player and guess their exact role.", "Target Count": "One player per Night. The role guess applies to that same target; it is not a separate target.", "Usage Limit": "Unlimited", "Cooldown": "", "Restrictions": "One target and one role guess per Night. A correct guess can still be stopped by protection.", "Special Conditions": "A correct guess can establish contact: only with an ordinary Mafia member or a Met Helper, and not if the target is Forger-concealed."}}, "saboteur": {"name": "Saboteur", "faction": "mafia", "category": "Helper", "portrait": "Saboteur.png", "alt": "Saboteur Portrait", "description": "A master of static and silence. Each night, they cut one player's powers for a full day, though never their own crew or the sleepless.", "abilityName": "Signal Jam", "abilityType": "Active", "abilityDescription": "Disables one player's active and passive abilities for the rest of the Night and the following day.", "winCondition": "Wins when the Mafia team wins (reaches at least half of the living players), whether or not they have met the Mafia.", "details": {"Effect Category": "Disruption / Meeting", "Activation Phase": "Night", "Activation Timing": "During Night. Lasts through the following day and ends when the next Night begins.", "Target Rules": "Select one living player other than themselves. Mafia-team members and the Insomniac can be targeted but cannot be disabled.", "Target Count": "1", "Usage Limit": "Unlimited", "Cooldown": "", "Restrictions": "Cannot disable themselves, Mafia-team members, or the Insomniac.", "Special Conditions": "Contact happens only if the target is an ordinary Mafia member or a Met Helper (two unmet Helpers: nothing). If the target is the Insomniac, the Saboteur is told “They were awake. You were caught in the act,” and the Insomniac learns someone tried to silence them plus everyone who interacted with them."}}, "forger": {"name": "Forger", "faction": "mafia", "category": "Helper", "portrait": "Forger.png", "alt": "Forger Portrait", "description": "A craftsman of lies. They hunt for the family, then rewrite a teammate's identity each night so inspectors see only a Citizen.", "abilityName": "False Identity", "abilityType": "Active / Conditional", "abilityDescription": "Before meeting, tries to make contact with the Mafia. Once Met, conceals one other Mafia-team member each Night as a random Citizen role.", "winCondition": "Wins with the Mafia. An unmet Forger does not contribute to parity, but still wins if the Mafia wins. A Met Forger contributes to parity while alive.", "details": {"Effect Category": "Meeting / Information Manipulation", "Activation Phase": "Night", "Activation Timing": "Before meeting, the Forger attempts to establish contact. After meeting, the Forger can use the concealment ability each Night.", "Target Rules": "Before meeting: one living player (contact attempt). After meeting: one other living Mafia-team member.", "Target Count": "1", "Usage Limit": "Contact attempts are repeatable until met. Concealment is repeatable every Night after meeting.", "Cooldown": "", "Restrictions": "Cannot conceal themselves. Concealment lasts one Night only, and each use rolls a new false identity.", "Special Conditions": "A concealed player looks like a Citizen to everyone: Detective, Spy, Reporter, Bounty Hunter, and all contact triggers (Hitman, Saboteur, Sniper/Forger attempts), so no meeting happens. Martyrdom is the exception. An unmet Forger does not count toward parity; a Met Forger does."}}, "detective": {"name": "Detective", "faction": "civilian", "category": "Main (Vital)", "portrait": "Detective.png", "alt": "Detective Portrait", "description": "Cold cases keep them up at night. Each night, they check whether one player stands with the Mafia.", "abilityName": "Background Check", "abilityType": "Active", "abilityDescription": "Check whether a player's role is part of the Mafia team or not.", "winCondition": "Wins when all ordinary Mafia are eliminated (and no met Helper remains).", "details": {"Effect Category": "Information", "Activation Phase": "Night", "Activation Timing": "Every night", "Target Rules": "Any living player", "Target Count": "1", "Usage Limit": "Unlimited", "Cooldown": "", "Restrictions": "The result only reveals whether the target is part of the Mafia team. It does not reveal their exact role.", "Special Conditions": "Applies to ordinary Mafia and all Helpers, whether met or unmet. A player concealed by Forger appears as not part of the Mafia team."}}, "doctor": {"name": "Doctor", "faction": "civilian", "category": "Main (Vital)", "portrait": "Doctor.png", "alt": "Doctor Portrait", "description": "Their lamp burns till dawn. Each night, they choose one player to keep alive, themselves included.", "abilityName": "Night Shift", "abilityType": "Active", "abilityDescription": "Choose someone to save.", "winCondition": "Wins when all ordinary Mafia are eliminated (and no met Helper remains).", "details": {"Effect Category": "Protection", "Activation Phase": "Night", "Activation Timing": "Every night", "Target Rules": "Any living player", "Target Count": "1", "Usage Limit": "Unlimited", "Cooldown": "", "Restrictions": "The Doctor can self-save and repeat the same target as much as they want. Cannot stop the Sniper's Unerring Shot.", "Special Conditions": "The Nurse takes the Doctor's position if the Doctor is no longer alive. If the Doctor is revived, the Doctor regains the position."}}, "judge": {"name": "Judge", "faction": "civilian", "category": "Passive", "portrait": "Judge.png", "alt": "Judge Portrait", "description": "The gavel is theirs. Once per game, they step forward and decide the vote. The town can never vote them out.", "abilityName": "Final Authority", "abilityType": "Conditional / Passive", "abilityDescription": "Publicly reveal the Judge's role and use their authority to manipulate the voting outcome. The player chosen by the Judge becomes the deciding outcome.", "winCondition": "Wins when all ordinary Mafia are eliminated (and no met Helper remains).", "details": {"Effect Category": "Voting Manipulation", "Activation Phase": "Voting / Always", "Activation Timing": "Can use the active ability during normal voting or a tie-breaker. Immunity is always active unless sabotaged.", "Target Rules": "Any vote option", "Target Count": "1", "Usage Limit": "Verdict: once. Immunity: always", "Cooldown": "", "Restrictions": "The Judge cannot be voted out while their immunity is active. Saboteur can disable this immunity.", "Special Conditions": "The Judge's role is publicly revealed when the active ability is used."}}, "soldier": {"name": "Soldier", "faction": "civilian", "category": "Passive", "portrait": "Soldier.png", "alt": "Soldier Portrait", "description": "Scarred and stubborn. They shrug off one night attack that would kill anyone else.", "abilityName": "Iron Resolve", "abilityType": "Passive", "abilityDescription": "Survive the Night even if multiple attacks are directed at the Soldier.", "winCondition": "Wins when all ordinary Mafia are eliminated (and no met Helper remains).", "details": {"Effect Category": "Protection", "Activation Phase": "Night", "Activation Timing": "Triggers when attacked at night", "Target Rules": "None (self)", "Target Count": "0", "Usage Limit": "Once", "Cooldown": "", "Restrictions": "Does not protect against the Sniper's Unerring Shot or an activated Witch curse. Does not apply during voting.", "Special Conditions": "Survival is announced the next day, once, even if attacked multiple times."}}, "nurse": {"name": "Nurse", "faction": "civilian", "category": "Passive", "portrait": "Nurse.png", "alt": "Nurse Portrait", "description": "Always a step behind the Doctor. If the Doctor falls, they pick up the bag and carry on the work.", "abilityName": "Next in Line", "abilityType": "Conditional / Passive", "abilityDescription": "If no Doctor is alive, the Nurse takes the Doctor's position and gains the Doctor's protection ability.", "winCondition": "Wins when all ordinary Mafia are eliminated (and no met Helper remains).", "details": {"Effect Category": "Role Succession / Support", "Activation Phase": "Night", "Activation Timing": "Checks whether a Doctor is alive. Takes the Doctor's position whenever no Doctor is alive.", "Target Rules": "The Doctor", "Target Count": "1 (the Doctor)", "Usage Limit": "Succession: once", "Cooldown": "", "Restrictions": "The Nurse only has the Doctor's ability while there is no living Doctor.", "Special Conditions": "If the Doctor is revived, they regain the position and the Nurse loses the ability. The Nurse is notified when they inherit it or when a new Doctor (e.g. via Grave Robber) replaces them."}}, "insomniac": {"name": "Insomniac", "faction": "civilian", "category": "Passive", "portrait": "Insomniac.png", "alt": "Insomniac Portrait", "description": "They never sleep, and the night can't fool them. Every night, they learn who came knocking.", "abilityName": "Sleepless Watch", "abilityType": "Passive", "abilityDescription": "Every night, learn everyone who has interacted with you.", "winCondition": "Wins when all ordinary Mafia are eliminated (and no met Helper remains).", "details": {"Effect Category": "Information", "Activation Phase": "Night", "Activation Timing": "Every night", "Target Rules": "None (self)", "Target Count": "0", "Usage Limit": "Unlimited", "Cooldown": "", "Restrictions": "Does not reveal their role or purpose.", "Special Conditions": "Immune to the Saboteur. Saboteurs who try are warned they were caught, and the Insomniac is told who interacted with them."}}, "martyrdom": {"name": "Martyrdom", "faction": "civilian", "category": "Passive", "portrait": "Martyrdom.png", "alt": "Martyrdom Portrait", "description": "If they must die, they won't die alone. Whoever kills them at night goes down with them.", "abilityName": "Last Stand", "abilityType": "Conditional", "abilityDescription": "If killed at night, the killer is killed with them.", "winCondition": "Wins when all ordinary Mafia are eliminated (and no met Helper remains).", "details": {"Effect Category": "Retaliation", "Activation Phase": "Night", "Activation Timing": "Triggers when killed at night", "Target Rules": "The killer", "Target Count": "1 (the killer)", "Usage Limit": "Once (on death)", "Cooldown": "", "Restrictions": "Only works against night kills.", "Special Conditions": "If several attackers hit them, retaliation picks ordinary Mafia first, then Helpers, then a random attacker. The Forger cannot conceal the Martyr's retaliation. If the Doctor protects the retaliation target, the Martyr still dies, the target survives, and the Doctor save is announced."}}, "reporter": {"name": "Reporter", "faction": "civilian", "category": "Special", "portrait": "Reporter.png", "alt": "Reporter Portrait", "description": "Truth is their headline. Once per game, they expose a player's role to the whole town at dawn.", "abilityName": "Breaking News", "abilityType": "Active", "abilityDescription": "Choose a player at night to have their role revealed the following day.", "winCondition": "Wins when all ordinary Mafia are eliminated (and no met Helper remains).", "details": {"Effect Category": "Information", "Activation Phase": "Night (revealed next day)", "Activation Timing": "Choose at night; role revealed the following day", "Target Rules": "Any living player", "Target Count": "1", "Usage Limit": "Once", "Cooldown": "", "Restrictions": "Can only reveal one player's role in the game.", "Special Conditions": "Only living players can be reported. A Forger-concealed target is announced as a random Citizen role from the lobby."}}, "priest": {"name": "Priest", "faction": "civilian", "category": "Special", "portrait": "Priest.png", "alt": "Priest Portrait", "description": "Faith that outlasts the grave. Once per game, they call one fallen player back at dawn, staying hidden themselves.", "abilityName": "Rite of Return", "abilityType": "Active", "abilityDescription": "Choose a player to revive on the following day.", "winCondition": "Wins when all ordinary Mafia are eliminated (and no met Helper remains).", "details": {"Effect Category": "Revival", "Activation Phase": "Night (revived next day)", "Activation Timing": "Choose at night; revival the following day", "Target Rules": "Any player who was already dead before the Night phase began.", "Target Count": "1", "Usage Limit": "Once", "Cooldown": "", "Restrictions": "Can only resurrect once.", "Special Conditions": "The target must have been dead before the Night phase began. Resurrection is announced, but the Priest is not revealed. Resurrection does not reset a revived player's limited skill use."}}, "bounty_hunter": {"name": "Bounty Hunter", "faction": "civilian", "category": "Special", "portrait": "BountyHunter.png", "alt": "Bounty Hunter Portrait", "description": "A tracker who never quits. Each night, they raid a suspect; if it's Mafia, the bounty is theirs. If not, they try again.", "abilityName": "Midnight Raid", "abilityType": "Active / Passive", "abilityDescription": "Attempt to raid one player each Night. If the target is ordinary Mafia, the raid attempts to eliminate them. Otherwise, nothing happens and the Bounty Hunter tries again the next Night.", "winCondition": "Wins when all ordinary Mafia are eliminated (and no met Helper remains).", "details": {"Effect Category": "Attack", "Activation Phase": "Night", "Activation Timing": "Attempts to raid one player every Night until a successful kill.", "Target Rules": "Any living player, but only ordinary Mafia can be successfully raided.", "Target Count": "1", "Usage Limit": "Until successful", "Cooldown": "", "Restrictions": "Helpers, Citizens, and Neutrals cannot be successfully raided. A Doctor can save the target, causing the raid to be wasted.", "Special Conditions": "A successful raid is announced publicly: “A bounty on [Player] has been claimed.” A Forger-concealed Mafia member looks like a Citizen, so the raid does nothing and is not consumed."}}, "witch": {"name": "Witch", "faction": "civilian", "category": "Special", "portrait": "Witch.png", "alt": "Witch Portrait", "description": "A hex whispered on Night 1 ties another's fate to hers. If she's attacked, the cursed player dies in her place, and she learns who struck.", "abilityName": "Fateful Hex", "abilityType": "Active / Conditional", "abilityDescription": "On night 1, curse one person. If the Witch is shot at night, the cursed player dies instead.", "winCondition": "Wins when all ordinary Mafia are eliminated (and no met Helper remains).", "details": {"Effect Category": "Protection (Redirect) / Information", "Activation Phase": "Night", "Activation Timing": "Hex: Night 1 only. Curse activation: whenever the Witch is attacked at Night.", "Target Rules": "One player to curse on Night 1.", "Target Count": "1", "Usage Limit": "Hex: once. Exchange: while the curse is alive", "Cooldown": "", "Restrictions": "The curse only activates against Night attacks on the Witch, never during voting. When it activates, the cursed target dies regardless of defenses. A sabotaged Witch's curse does not activate.", "Special Conditions": "The killer is revealed to the Witch when the exchange triggers."}}, "investigator": {"name": "Investigator", "faction": "civilian", "category": "Special", "portrait": "Investigator.png", "alt": "Investigator Portrait", "description": "Every footprint tells a story. Each night, they learn who a chosen player visited.", "abilityName": "Trace Contacts", "abilityType": "Active", "abilityDescription": "Choose someone to investigate on who they interacted with.", "winCondition": "Wins when all ordinary Mafia are eliminated (and no met Helper remains).", "details": {"Effect Category": "Information", "Activation Phase": "Night", "Activation Timing": "Every night", "Target Rules": "Any living player", "Target Count": "1", "Usage Limit": "Unlimited", "Cooldown": "", "Restrictions": "Interactions are revealed regardless of whether the actions succeeded or failed. Does not reveal roles.", "Special Conditions": "Blocked or unsuccessful actions still appear in the interaction record."}}, "archivist": {"name": "Archivist", "faction": "civilian", "category": "Special", "portrait": "Archivist.png", "alt": "Archivist Portrait", "description": "Keeper of the town's grave records. Once per game, they read a fallen player's true role.", "abilityName": "Exhume Records", "abilityType": "Active", "abilityDescription": "Learn a dead player's exact role.", "winCondition": "Wins when all ordinary Mafia are eliminated (and no met Helper remains).", "details": {"Effect Category": "Information", "Activation Phase": "Night", "Activation Timing": "Choose at night", "Target Rules": "Any player who was already dead when the Night began.", "Target Count": "1", "Usage Limit": "Once", "Cooldown": "", "Restrictions": "Can only inspect once.", "Special Conditions": "The target must already be dead before the Night phase begins. Their eligibility is based on their status at the start of the Night."}}, "jester": {"name": "Jester", "faction": "neutral", "category": "Neutral", "portrait": "Jester.png", "alt": "Jester Portrait", "description": "They live to be hated. Get voted out and they win alone, ending the game on the spot.", "abilityName": "Last Laugh", "abilityType": "Conditional", "abilityDescription": "If you get voted out, you are the sole winner and the game ends.", "winCondition": "Sole winner if voted out; otherwise wins if Citizens win.", "details": {"Effect Category": "Objective", "Activation Phase": "Voting", "Activation Timing": "Triggers when voted out", "Target Rules": "None (self)", "Target Count": "0", "Usage Limit": "Once", "Cooldown": "", "Restrictions": "Must be voted out (not killed at night).", "Special Conditions": "Also wins if civilians win."}}, "grave_robber": {"name": "Grave Robber", "faction": "neutral", "category": "Neutral", "portrait": "GraveRobber.png", "alt": "Grave Robber Portrait", "description": "Born with nothing, they dig for a second life. Once, they steal a dead player's role and become it. Steal nothing, and they can't win.", "abilityName": "Steal the Dead", "abilityType": "Active", "abilityDescription": "Steal a dead player's role (Citizen, Mafia, or Neutral) and become it. The original owner is left as a “Former” shell with no ability.", "winCondition": "Roleless civilian until robbing; then follows the stolen role's win condition.", "details": {"Effect Category": "Role Change", "Activation Phase": "Night", "Activation Timing": "Choose at night", "Target Rules": "Any dead player", "Target Count": "1", "Usage Limit": "Once", "Cooldown": "", "Restrictions": "Once per game. A roleless Grave Robber who steals nothing cannot win.", "Special Conditions": "Stolen ordinary Mafia: joins the Mafia team. Stolen Helper: starts unmet. Stolen Doctor: the Nurse recognizes them as the current Doctor. Stolen Deceiver: gets a random target (never themselves). Stolen Grave Robber: grants a fresh steal. Ability and usage state start fresh. Win condition follows the stolen role. The dead owner becomes “Former [Role]”: if revived they have no abilities, and an inspector reads: “A Grave Robber took the role. They now sit idle.” Former Mafia-team players win with the Mafia; former Citizens/Neutrals win with the Citizens."}}, "snitch": {"name": "Snitch", "faction": "neutral", "category": "Neutral", "portrait": "Snitch.png", "alt": "Snitch Portrait", "description": "A coward to the very end. If voted out, they get one last word: expose one player's role to everyone.", "abilityName": "Dying Confession", "abilityType": "Conditional", "abilityDescription": "If voted out, before dying, choose a player to reveal their role.", "winCondition": "Wins if Citizens win.", "details": {"Effect Category": "Information", "Activation Phase": "Voting", "Activation Timing": "Triggers when voted out, before dying", "Target Rules": "Any player", "Target Count": "1", "Usage Limit": "Once", "Cooldown": "", "Restrictions": "Only when voted out, and never on themselves. Cancelled if the Snitch is sabotaged.", "Special Conditions": "Also wins if civilians win."}}, "survivor": {"name": "Survivor", "faction": "neutral", "category": "Neutral", "portrait": "Survivor.png", "alt": "Survivor Portrait", "description": "Loyal only to whoever wins. They stay alive to share the victory, and see every living role when the Mafia is one kill from parity.", "abilityName": "Last One Standing", "abilityType": "Passive", "abilityDescription": "Privately receive the exact roles of all living players when the Mafia is one elimination away from parity. If still alive when a winner is decided, win with the winning team.", "winCondition": "Wins with the winning team if alive.", "details": {"Effect Category": "Survival / Information", "Activation Phase": "Always", "Activation Timing": "Role reveal: when the Mafia is exactly one elimination from parity. Win: when a winner is decided.", "Target Rules": "None (self)", "Target Count": "0", "Usage Limit": "Passive", "Cooldown": "", "Restrictions": "Must be alive when the winner is decided. The reveal is private, never public, and is skipped while the Survivor is sabotaged.", "Special Conditions": "Triggers when one ordinary Mafia kill on a non-Mafia player would bring the Mafia to parity (living ordinary Mafia + Met Helpers, per existing parity rules). Examples: 4 alive/1 Mafia: no. 5/2: yes. 6/2: no. 7/3: yes. 8/3: no."}}, "deceiver": {"name": "Deceiver", "faction": "neutral", "category": "Neutral", "portrait": "Deceiver.png", "alt": "Deceiver Portrait", "description": "A schemer with one mark in mind. Get the assigned target voted out and they win alone. If the target dies any other way, they fail.", "abilityName": "Mark of Deceit", "abilityType": "Passive / Conditional", "abilityDescription": "You are assigned a random target. If the target is successfully voted out, you are the sole winner and the game ends.", "winCondition": "Sole winner if target is voted out.", "details": {"Effect Category": "Objective", "Activation Phase": "Voting", "Activation Timing": "Target assigned randomly at the start", "Target Rules": "One randomly assigned player", "Target Count": "1", "Usage Limit": "Once", "Cooldown": "", "Restrictions": "If the target dies in any other way, the mission fails.", "Special Conditions": "Target is chosen randomly, not by the player."}}};
+  const FACTION_CARD_COLORS = { mafia:'#d94b55', civilian:'#397bd8', neutral:'#8957c7' };
+  function escapeRoleHTML(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function buildRoleCard(roleId, factionOverride=null, note='', showClose=false) {
+    const role = ROLE_CARD_DATA[roleId];
+
+    const closeButton = showClose
+      ? `<button class="role-card-dismiss" type="button" aria-label="Close role card" onclick="closeRoleCard()">×</button>`
+      : '';
+
+    if (!role) {
+      const title = String(roleId || 'Unknown')
+        .replace(/^former_/, 'Former ')
+        .split(/[_ ]/)
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ');
+
+      return `
+        <article class="player-role-card">
+          <div class="role-card-topline">
+            <span class="faction-badge">${escapeRoleHTML(factionOverride || 'Unknown')}</span>
+            ${closeButton}
+          </div>
+          <h2 class="role-card-name">${escapeRoleHTML(title)}</h2>
+          <p class="role-card-category">No active role ability</p>
+          ${note ? `<p class="role-card-description">${escapeRoleHTML(note)}</p>` : ''}
+        </article>`;
+    }
+
+    const faction = factionOverride || role.faction;
+    const factionLabel = {
+      mafia: 'Mafia',
+      civilian: 'Citizen',
+      neutral: 'Neutral'
+    }[faction] || faction;
+
+    const categoryLabel = role.category === 'Helper'
+      ? 'Mafia Helper'
+      : role.category;
+
+    const details = Object.entries(role.details)
+      .filter(([, v]) => v !== '')
+      .map(([k, v]) => `
+        <div class="role-detail-row">
+          <p class="role-detail-label">${escapeRoleHTML(k)}</p>
+          <p class="role-detail-value">${escapeRoleHTML(v)}</p>
+        </div>
+      `).join('');
+
+    return `
+      <article class="player-role-card" style="--faction-color:${FACTION_CARD_COLORS[faction] || '#7889f5'}">
+        <div class="role-card-topline">
+          <span class="faction-badge">${escapeRoleHTML(factionLabel)}</span>
+          <div class="role-card-actions">
+            <button class="role-details-trigger" type="button" onclick="toggleRoleDetails(this)">Further Details</button>
+            ${closeButton}
+          </div>
+        </div>
+
+        <div class="role-portrait-wrap">
+          <img class="role-portrait"
+            src="portraits/${escapeRoleHTML(role.portrait)}"
+            alt="${escapeRoleHTML(role.alt)}"
+            onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="role-portrait-fallback" hidden>
+            Portrait placeholder<br>${escapeRoleHTML(role.portrait)}
+          </span>
+        </div>
+
+        <h2 class="role-card-name">${escapeRoleHTML(role.name)}</h2>
+        <p class="role-card-category">${escapeRoleHTML(categoryLabel)}</p>
+        <hr class="role-card-divider">
+
+        <p class="role-card-section-label">Role Description</p>
+        <p class="role-card-description">${escapeRoleHTML(role.description)}</p>
+
+        <div class="role-ability-heading">
+          <h3 class="role-ability-name">${escapeRoleHTML(role.abilityName)}</h3>
+          <span class="ability-type-badge">${escapeRoleHTML(role.abilityType)}</span>
+        </div>
+
+        <p class="role-ability-description">${escapeRoleHTML(role.abilityDescription)}</p>
+
+        <div class="role-win-condition">
+          <p class="role-card-section-label">Win Condition</p>
+          <p>${escapeRoleHTML(role.winCondition)}</p>
+        </div>
+
+        <div class="role-details-panel hidden">
+          <p class="role-card-section-label">Further Details</p>
+          ${details || '<p class="muted">No additional details provided.</p>'}
+        </div>
+      </article>`;
+  }
+
+  function toggleRoleDetails(button) {
+    const panel = button.closest('.player-role-card')
+      .querySelector('.role-details-panel');
+
+    const hidden = panel.classList.toggle('hidden');
+    button.textContent = hidden ? 'Further Details' : 'Hide Details';
+  }
+
+  // ROLE CODEX
+
+  function openRoleCodex() {
+    $("roleCodexModal").classList.remove("hidden");
+
+    $("roleCodexList").classList.remove("hidden");
+    $("roleCodexCard").classList.add("hidden");
+    $("roleCodexBack").classList.add("hidden");
+
+    $("roleCodexTitle").textContent = "✦ Role Codex";
+    $("roleCodexSubtitle").textContent =
+      "Browse the roles and discover their abilities.";
+
+    renderRoleCodex();
+  }
+
+  function renderRoleCodex() {
+    const container = $("roleCodexList");
+    container.replaceChildren();
+
+    const factionGroups = [
+      {
+        faction: "mafia",
+        title: "Mafia Team",
+        categories: [
+          { key: "Mafia", title: "Mafia Members" },
+          { key: "Helper", title: "Helpers" }
+        ]
+      },
+      {
+        faction: "civilian",
+        title: "Citizen Team",
+        categories: [
+          { key: "Main", title: "Main / Vital Roles" },
+          { key: "Passive", title: "Passive Roles" },
+          { key: "Special", title: "Special Roles" }
+        ]
+      },
+      {
+        faction: "neutral",
+        title: "Neutral Team",
+        categories: [
+          { key: "Neutral", title: "Neutral Roles" }
+        ]
+      }
+    ];
+
+    factionGroups.forEach(group => {
+      const factionSection = document.createElement("section");
+      factionSection.className = `role-codex-faction faction-${group.faction}`;
+
+      const heading = document.createElement("h3");
+      heading.textContent = group.title;
+      factionSection.appendChild(heading);
+
+      group.categories.forEach(category => {
+        const roles = Object.entries(ROLE_CARD_DATA)
+          .filter(([, role]) =>
+            role.faction === group.faction &&
+            role.category === category.key
+          );
+
+        if (!roles.length) return;
+
+        const categoryHeading = document.createElement("div");
+        categoryHeading.className = "role-codex-category";
+        categoryHeading.textContent = category.title;
+        factionSection.appendChild(categoryHeading);
+
+        const roleList = document.createElement("div");
+        roleList.className = "role-codex-role-list";
+
+        roles.forEach(([roleId, role]) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "role-codex-role";
+          button.textContent = role.name;
+
+          button.addEventListener("click", () => {
+            openRoleCodexCard(roleId);
+          });
+
+          roleList.appendChild(button);
+        });
+
+        factionSection.appendChild(roleList);
+      });
+
+      container.appendChild(factionSection);
+    });
+  }
+
+  function openRoleCodexCard(roleId) {
+    const role = ROLE_CARD_DATA[roleId];
+    if (!role) return;
+
+    $("roleCodexList").classList.add("hidden");
+    $("roleCodexCard").classList.remove("hidden");
+    $("roleCodexBack").classList.remove("hidden");
+
+    $("roleCodexTitle").textContent = role.name;
+    $("roleCodexSubtitle").textContent =
+      "Role information and abilities.";
+
+    $("roleCodexCard").innerHTML =
+      buildRoleCard(roleId);
+  }
+
+  function closeRoleCodex() {
+    $("roleCodexModal").classList.add("hidden");
+  }
+
+  function closeRoleCard() {
+    $('roleCardModal').classList.add('hidden');
+  }
+
+  function renderMyRoleCards(roleId, faction, note='') {
+    $('initialRoleCard').innerHTML =
+      buildRoleCard(roleId, faction, note, false);
+
+    $('gameRoleCard').innerHTML =
+      buildRoleCard(roleId, faction, note, true);
+  }
+    const ROLE_MODE_INFO = {
+    automatic:
+      "Automatic Mode\n" +
+      "\u2022 You only choose how many Mafia, Citizen and Neutral players there are.\n" +
+      "\u2022 The game picks the individual roles at random.\n" +
+      "\u2022 No repeated roles, except ordinary Mafia.\n" +
+      "\u2022 At most one Helper per game (switch it on or off). A Helper needs at least 2 Mafia-team slots.\n" +
+      "\u2022 Citizens always get the Detective and Doctor first, then random Passive and Special roles.\n" +
+      "\u2022 You need at least 1 Mafia-team slot and 3 non-Mafia players.",
+    manual:
+      "Manual Mode\n" +
+      "\u2022 You choose every role and how many of each.\n" +
+      "\u2022 Repeated roles are allowed, including Helpers and Citizen roles.\n" +
+      "\u2022 The role total must match the player count exactly.\n" +
+      "\u2022 You need at least 1 Mafia-team role and 3 non-Mafia players.\n" +
+      "\u2022 Roles are shuffled and handed out at random.",
+  };
+
+  const ROLE_GROUPS = [
     {
       title: "Mafia",
       roles: [
@@ -700,14 +1241,14 @@
       ],
     },
     {
-      title: "Civilian - Vital",
+      title: "Citizen - Vital",
       roles: [
         ["detective", "Detective"],
         ["doctor", "Doctor"],
       ],
     },
     {
-      title: "Civilian - Passive",
+      title: "Citizen - Passive",
       roles: [
         ["judge", "Judge"],
         ["soldier", "Soldier"],
@@ -717,7 +1258,7 @@
       ],
     },
     {
-      title: "Civilian - Special",
+      title: "Citizen - Special",
       roles: [
         ["reporter", "Reporter"],
         ["priest", "Priest"],
@@ -765,11 +1306,42 @@ let currentNightRound = null;
 let myNightAbility = null;
 let myCanUseMafiaChannel = false;
 let myNightAbilityDisabled = false;
+let myNightIdleReason = null;
 let mafiaSharedTargetId = null;
+
+function renderSnitchChoicePanel(players) {
+  const panel = $("snitchChoicePanel");
+  const grid = $("snitchChoiceGrid");
+  const status = $("snitchChoiceStatus");
+  grid.replaceChildren();
+  status.textContent = "Select a player's name to reveal their role to everyone.";
+  panel.classList.remove("hidden");
+  $("gameScreen").classList.remove("hidden");
+  $("spectatorScreen").classList.add("hidden");
+  $("roleReveal").classList.add("hidden");
+
+  if (!players.length) {
+    status.textContent = "There are no eligible living players to reveal.";
+    return;
+  }
+
+  players.forEach(player => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "snitch-choice-button";
+    button.textContent = player.name;
+    button.addEventListener("click", () => {
+      grid.querySelectorAll("button").forEach(choice => { choice.disabled = true; });
+      status.textContent = `Revealing ${player.name}'s role...`;
+      send({ type: "snitch-reveal", targetId: player.id });
+    });
+    grid.appendChild(button);
+  });
+}
 
 function updateGameScreen(room) {
   $("prototypeHeader").classList.toggle("hidden", room.gameStarted);
-  $("roleCardButton").classList.toggle("hidden", !room.gameStarted);
+  $("roleCardButton").classList.toggle("hidden", !room.gameStarted || !hasEnteredGame);
   if (!room.gameStarted) {
     $("lobbyScreen").classList.remove("hidden");
     $("roleReveal").classList.add("hidden");
@@ -786,10 +1358,14 @@ function updateGameScreen(room) {
     $("gameOverPanel").classList.remove("hidden");
     $("phasePanel").classList.add("hidden");
     ["nightActionPanel", "mafiaChatPanel", "votingPanel", "tieCandidatesPanel", "judgePanel", "judgeAnnouncementPanel", "votingResultsPanel", "discussionChatPanel"].forEach(id => $(id).classList.add("hidden"));
-    const factionName = room.gameOver.winningFaction === "mafia" ? "Mafia" : room.gameOver.winningFaction === "civilian" ? "Civilians" : "Neutral";
+    const factionName = room.gameOver.winningFaction === "mafia" ? "Mafia" : room.gameOver.winningFaction === "civilian" ? "Citizens" : "Neutral";
     $("gameOverTitle").textContent = room.gameOver.soleWinnerId ? "Individual Victory" : `${factionName} Victory`;
     $("gameOverReason").textContent = room.gameOver.reason || "The game has ended.";
     $("finalRoleList").replaceChildren();
+    $("returnToLobbyButton").classList.toggle("hidden", room.hostId !== playerId);
+    $("returnToLobbyHint").textContent = room.hostId === playerId
+      ? "Your saved lobby settings and role configuration will be kept."
+      : "Waiting for the host to return everyone to the lobby.";
     room.playerDetails.forEach(player => {
       const li = document.createElement("li");
       const isWinner = (room.gameOver.winnerIds || []).includes(player.id);
@@ -806,6 +1382,16 @@ function updateGameScreen(room) {
   const currentPlayer = room.playerDetails.find(
     player => player.id === playerId
   );
+
+  const skipButton = $("discussionSkipButton");
+  const skipStatus = $("discussionSkipStatus");
+  const isDiscussion = room.phase === "discussion";
+  const skipCount = room.discussionSkipVotes || 0;
+  const skipRequired = room.discussionSkipRequired || 0;
+  skipButton.classList.toggle("hidden", !isDiscussion || currentPlayer?.status !== "alive");
+  skipStatus.classList.toggle("hidden", !isDiscussion);
+  skipButton.textContent = room.discussionSkipVoted ? "Cancel Skip Vote" : "Skip Discussion";
+  skipStatus.textContent = `${skipCount} / ${skipRequired} living players voted to skip`;
 
   if (currentPlayer?.status === "eliminated") {
     $("roleReveal").classList.add("hidden");
@@ -825,15 +1411,29 @@ function updateGameScreen(room) {
       const status = document.createElement("span");
       status.className = `player-status ${player.status}`;
       status.textContent = (player.status || "alive").toUpperCase();
+      const cursed = player.cursed ? document.createElement("span") : null;
+      if (cursed) {
+        cursed.className = "muted cursed-status";
+        cursed.textContent = "(Cursed)";
+      }
 
       if (player.id === playerId) {
         const you = document.createElement("span");
         you.className = "muted";
         you.textContent = "(You)";
-        li.append(name, you, status);
+        li.append(name, you);
       } else {
-        li.append(name, status);
+        li.appendChild(name);
       }
+      if (player.role) {
+        const roleLabel = document.createElement("span");
+        roleLabel.className = "muted";
+        roleLabel.textContent = `(${player.role.replaceAll("_", " ").replace(/\b\w/g, char => char.toUpperCase())})`;
+        li.appendChild(roleLabel);
+      }
+      if (cursed) li.appendChild(cursed);
+      if (player.deceiverTarget) { const targetTag = document.createElement("span"); targetTag.className = "muted cursed-status"; targetTag.textContent = "(Target)"; li.appendChild(targetTag); }
+      li.appendChild(status);
       $("spectatorPlayers").appendChild(li);
     });
 
@@ -880,32 +1480,30 @@ $("spectatorDiscussionPanel").querySelector("h2").textContent = room.phase === "
   } else {
     li.appendChild(name);
   }
+  if (player.role) {
+    const roleLabel = document.createElement("span");
+    roleLabel.className = "muted";
+    roleLabel.textContent = `(${player.role.replaceAll("_", " ").replace(/\b\w/g, char => char.toUpperCase())})`;
+    li.appendChild(roleLabel);
+  }
 
   const status = document.createElement("span");
   status.className = `player-status ${player.status}`;
   status.textContent = (player.status || "alive").toUpperCase();
+  if (player.cursed) {
+    const cursed = document.createElement("span");
+    cursed.className = "muted cursed-status";
+    cursed.textContent = "(Cursed)";
+    li.appendChild(cursed);
+  }
+  if (player.deceiverTarget) {
+    const targetTag = document.createElement("span");
+    targetTag.className = "muted cursed-status";
+    targetTag.textContent = "(Target)";
+    li.appendChild(targetTag);
+  }
 
   li.append(status);
-
-  // Temporary testing control for the host
-  if (
-    room.hostId === playerId &&
-    player.id !== playerId &&
-    player.status === "alive"
-  ) {
-    const eliminateButton = document.createElement("button");
-    eliminateButton.className = "test-eliminate";
-    eliminateButton.textContent = "Test eliminate";
-
-    eliminateButton.addEventListener("click", () => {
-      send({
-        type: "test-eliminate",
-        targetId: player.id,
-      });
-    });
-
-    li.appendChild(eliminateButton);
-  }
 
   $("gamePlayers").appendChild(li);
 });
@@ -922,9 +1520,11 @@ $("discussionChatPanel").querySelector("h2").textContent = isNightChat
   ? "Night Chat"
   : "Public Discussion Chat";
 $("discussionChatNotice").textContent = isNightChat
-  ? (myRole === "mafia" || (myCanUseMafiaChannel && currentPlayer?.status === "alive")
-      ? "Private Mafia channel. Only Mafia, Met Helpers, and spectators can see these messages."
-      : "Your Night messages are private memos visible only to you and spectators.")
+  ? (["doctor", "nurse"].includes(myRole)
+      ? "Private medical channel. Only the Doctor, Nurse, and spectators can see these messages."
+      : myRole === "mafia" || (myCanUseMafiaChannel && currentPlayer?.status === "alive")
+        ? "Private Mafia channel. Only Mafia, Met Helpers, and spectators can see these messages."
+        : "Your Night messages are private memos visible only to you and spectators.")
   : "Chat is only available during the Discussion phase.";
 $("discussionInput").placeholder = isNightChat ? "Write your Night message..." : "Type something...";
 $("discussionInput").disabled = currentPlayer?.status !== "alive";
@@ -967,7 +1567,7 @@ function renderDiscussionMessages(
 
     if (item.chatChannel) {
       const channel = document.createElement("small");
-      channel.textContent = item.chatChannel === "mafia" ? " · MAFIA CHANNEL" : " · PRIVATE MEMO";
+      channel.textContent = item.chatChannel === "mafia" ? " · MAFIA CHANNEL" : item.chatChannel === "medical" ? " · MEDICAL CHANNEL" : " · PRIVATE MEMO";
       channel.style.color = "#8e9ab0";
       messageDiv.append(name, text, channel, time);
     } else {
@@ -1186,17 +1786,20 @@ function updateNightPanel(room) {
   } else {
     $("nightActionTitle").textContent = "Night";
     $("nightActionInstructions").textContent =
-      "Your role has no active Night action configured in this implementation yet.";
+      myNightIdleReason || "You have no action tonight. Rest easy until dawn.";
   }
 
   const isHitman = myRole === "hitman";
   $("hitmanGuessContainer").classList.toggle("hidden", !isNight || !isAlive || !isHitman);
   const canSelect = (isMafia || Boolean(ability)) && !myNightAbilityDisabled;
   if (myNightAbilityDisabled) {
-    $("nightActionStatus").textContent = "Your ability has been disabled for this cycle.";
+    $("nightActionStatus").textContent = "A Saboteur disabled your ability. It stays disabled for this Night and the following day, then resets.";
   }
+  const requiredTargetStatus = ["revive", "inspect_dead", "steal_role"].includes(ability?.action)
+    ? "eliminated"
+    : "alive";
   const targets = room.playerDetails
-    .filter(player => player.status === "alive")
+    .filter(player => player.status === requiredTargetStatus && (ability?.action !== "steal_role" || player.stealable))
     .map(player => ({ ...player, isYou: player.id === playerId }));
 
   const selectedId = isMafia ? mafiaSharedTargetId : myNightTargetId;
@@ -1222,14 +1825,16 @@ function updateNightPanel(room) {
 
   if (!canSelect) {
     $("nightActionStatus").textContent = myNightAbilityDisabled
-      ? "Your ability has been disabled for this cycle."
-      : "No selectable action is available for this role yet.";
+      ? "A Saboteur disabled your ability. It stays disabled for this Night and the following day, then resets."
+      : "Nothing to do tonight. Rest easy until dawn.";
   } else if (nightTargetConfirmed) {
     $("nightActionStatus").textContent = isMafia
       ? "Shared Mafia target updated and synchronized with your teammates. Select another player to change it."
       : "Your action is submitted. Select another player anytime before Night ends to change it.";
   } else {
-    $("nightActionStatus").textContent = "Select a player to submit your action automatically.";
+    $("nightActionStatus").textContent = targets.length
+      ? "Select a player to submit your action automatically."
+      : "There is no eligible target right now (for example, nobody has been eliminated yet), so there is nothing to do tonight.";
   }
 }
 
@@ -1424,9 +2029,10 @@ function updatePhaseDisplay(room) {
 
   const phaseLabel = formatPhaseName(room.phase);
   $("phaseName").textContent = phaseLabel;
-  $("roundNumber").textContent = room.round;
+  const roundLabel = `Round ${room.round} (${room.phase === "night" ? "Night" : "Day"})`;
+  $("roundLabel").textContent = roundLabel;
   $("spectatorPhaseName").textContent = phaseLabel;
-  $("spectatorRoundNumber").textContent = room.round;
+  $("spectatorRoundLabel").textContent = roundLabel;
 
   currentPhaseEndsAt = room.phaseEndsAt;
 
@@ -1466,6 +2072,7 @@ function updatePhaseDisplay(room) {
     const roleMode = room.roleMode || "manual";
 
     $("roleMode").value = roleMode;
+    $("roleModeInfo").textContent = ROLE_MODE_INFO[roleMode] || "";
     $("roleMode").disabled = !isHost;
 
     $("manualRoleConfig").classList.toggle(
@@ -1506,7 +2113,8 @@ function updatePhaseDisplay(room) {
         const input = document.createElement("input");
         input.type = "number";
         input.min = "0";
-        input.max = String(room.maxPlayers);
+        const roleCap = room.maxPlayers;
+        input.max = String(roleCap);
         input.step = "1";
         input.value = String(room.roleConfig[id] ?? 0);
         input.disabled = !isHost;
@@ -1514,7 +2122,7 @@ function updatePhaseDisplay(room) {
         input.addEventListener("change", () => {
           const quantity = Math.max(
             0,
-            Math.min(room.maxPlayers, Math.floor(Number(input.value) || 0))
+            Math.min(roleCap, Math.floor(Number(input.value) || 0))
           );
 
           input.value = String(quantity);
@@ -1565,12 +2173,12 @@ function updatePhaseDisplay(room) {
     };
 
     $("autoMafia").value = autoConfig.mafia;
-    $("autoCivilian").value = autoConfig.civilian;
+    $("autoCitizen").value = autoConfig.civilian;
     $("autoNeutral").value = autoConfig.neutral;
     $("autoHelpers").checked = autoConfig.helpersEnabled;
 
     $("autoMafia").disabled = !isHost;
-    $("autoCivilian").disabled = !isHost;
+    $("autoCitizen").disabled = !isHost;
     $("autoNeutral").disabled = !isHost;
     $("autoHelpers").disabled = !isHost;
 
@@ -1595,6 +2203,11 @@ function updatePhaseDisplay(room) {
     if (!isHost) {
       $("autoRoleTotal").textContent += " Only the host can edit this.";
     }
+
+    if (autoConfig.helpersEnabled && autoConfig.mafia < 2) {
+      $("autoRoleTotal").textContent +=
+        " A Helper needs at least 2 Mafia-team slots, so the game cannot start yet.";
+    }
   }
 
   function connect() {
@@ -1617,6 +2230,30 @@ function updatePhaseDisplay(room) {
         return;
       }
 
+      if (data.type === "left-room") {
+        joined = false;
+        hasEnteredGame = false;
+
+        myRole = null;
+        myFaction = null;
+
+        $("lobbyScreen").classList.add("hidden");
+        $("gameScreen").classList.add("hidden");
+        $("roleReveal").classList.add("hidden");
+
+        $("entry").classList.remove("hidden");
+        $("joinArea").classList.add("hidden");
+
+        $("roomCodeInput").value = "";
+
+        $("roleCardButton").classList.add("hidden");
+        $("roleCardModal").classList.add("hidden");
+
+        setStatus("You left the room.");
+
+        return;
+      }
+
       // PRIVATE VOTE CONFIRMATION
 if (data.type === "vote-confirmed") {
   myVoteTargetId = data.targetId;
@@ -1628,6 +2265,7 @@ if (data.type === "vote-confirmed") {
 
       if (data.type === "night-state") {
         myNightAbility = data.ability;
+        myNightIdleReason = data.idleReason || null;
         myCanUseMafiaChannel = Boolean(data.canUseMafiaChannel);
         myNightAbilityDisabled = Boolean(data.abilityDisabled);
         if (data.submittedTargetId) {
@@ -1669,7 +2307,54 @@ if (data.type === "vote-confirmed") {
 if (data.type === "ghost-message") {
   appendGhostMessage(data.message);
 }
+      if (data.type === "returned-to-lobby") {
+        myRole = null;
+        myFaction = null;
+        myNightAbility = null;
+        myCanUseMafiaChannel = false;
+        myNightAbilityDisabled = false;
+        hasEnteredGame = false;
+        judgeAbilityUsed = false;
+        myNightTargetId = null;
+        mafiaSharedTargetId = null;
+        currentNightRound = null;
+        $("roleCardButton").classList.add("hidden");
+        $("snitchChoicePanel").classList.add("hidden");
+        $("snitchChoiceGrid").replaceChildren();
+        $("snitchChoiceStatus").textContent = "";
+        $("gameScreen").classList.add("hidden");
+        $("spectatorScreen").classList.add("hidden");
+        $("roleReveal").classList.add("hidden");
+        $("lobbyScreen").classList.remove("hidden");
+      }
+
+      if (data.type === "snitch-choice-required") {
+        renderSnitchChoicePanel(data.players || []);
+      }
+
+      if (data.type === "role-stolen") {
+        myRole = data.role;
+        myFaction = data.faction;
+        myNightAbility = null;
+        myCanUseMafiaChannel = false;
+        renderMyRoleCards(data.role, data.faction);
+        const roleName = ROLE_CARD_DATA[data.role]?.name || data.role;
+        setStatus(`You have become the ${roleName}.`);
+      }
+
+      if (data.type === "role-stripped") {
+        myRole = data.role;
+        myFaction = data.faction;
+        myNightAbility = null;
+        myCanUseMafiaChannel = false;
+        const formerName = data.role.replace("former_", "").split("_")
+          .map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+        renderMyRoleCards(data.role, data.faction, `After a Grave Robber took your role, you now sit idle. You have no ability, but you still share your side's fate.`);
+        setStatus("A Grave Robber took your role.");
+      }
+
       if (data.type === "role-assigned") {
+        $("returnToLobbyButton").disabled = false;
         hasEnteredGame = false;
         myRole = data.role;
         myFaction = data.faction;
@@ -1681,21 +2366,8 @@ if (data.type === "ghost-message") {
         nightTargetConfirmed = false;
         currentNightRound = null;
         mafiaSharedTargetId = null;
-  const roleName =
-    ROLE_GROUPS.flatMap(group => group.roles)
-      .find(([id]) => id === data.role)?.[1] || data.role;
-
-  const factionNames = {
-    mafia: "Mafia Team",
-    civilian: "Civilian",
-    neutral: "Neutral",
-  };
-
-  $("assignedRole").textContent = roleName;
-  $("assignedFaction").textContent =
-    factionNames[data.faction] || data.faction;
-  $("roleCardName").textContent = roleName;
-  $("roleCardFaction").textContent = factionNames[data.faction] || data.faction;
+  const roleName = ROLE_CARD_DATA[data.role]?.name || data.role;
+  renderMyRoleCards(data.role, data.faction);
 
   $("roleReveal").classList.remove("hidden");
   $("lobbyScreen").classList.add("hidden");
@@ -1813,6 +2485,21 @@ $("startGameHint").textContent = data.gameStarted
     send({ type: "create-room", name: $("name").value });
   });
   $("showJoin").addEventListener("click", () => $("joinArea").classList.toggle("hidden"));
+  $("openRoleCodex").addEventListener("click", openRoleCodex);
+
+  $("openRoleCodexLobby").addEventListener("click", openRoleCodex);
+
+  $("closeRoleCodex").addEventListener("click", closeRoleCodex);
+
+  $("roleCodexBack").addEventListener("click", () => {
+    $("roleCodexCard").classList.add("hidden");
+    $("roleCodexList").classList.remove("hidden");
+    $("roleCodexBack").classList.add("hidden");
+
+    $("roleCodexTitle").textContent = "✦ Role Codex";
+    $("roleCodexSubtitle").textContent =
+      "Browse the roles and discover their abilities.";
+  });
   $("join").addEventListener("click", () => {
     send({ type: "join-room", name: $("name").value, roomCode: $("roomCodeInput").value });
   });
@@ -1820,6 +2507,10 @@ $("startGameHint").textContent = data.gameStarted
     send({ type: "chat", message: $("chatInput").value });
     $("chatInput").value = "";
   });
+  $("discussionSkipButton").addEventListener("click", () => {
+    send({ type: "discussion-skip-vote" });
+  });
+
   // PUBLIC DISCUSSION CHAT
 function sendDiscussionMessage() {
   const message = $("discussionInput").value.trim();
@@ -1878,19 +2569,37 @@ $("ghostInput").addEventListener("keydown", event => {
     });
   });
 
+  $("leaveRoomButton").addEventListener("click", () => {
+    if (!joined) return;
+    $("leaveConfirmModal").classList.remove("hidden");
+  });
+  $("leaveStay").addEventListener("click", () => {
+    $("leaveConfirmModal").classList.add("hidden");
+  });
+  $("leaveConfirm").addEventListener("click", () => {
+    $("leaveConfirmModal").classList.add("hidden");
+    send({ type: "leave-room" });
+  });
+
+  $("roleModeInfoButton").addEventListener("click", () => {
+    const box = $("roleModeInfo");
+    box.classList.toggle("hidden");
+    $("roleModeInfoButton").setAttribute("aria-expanded", String(!box.classList.contains("hidden")));
+  });
+
   function updateAutomaticConfig() {
     send({
       type: "set-automatic-config",
       automaticConfig: {
         mafia: Number($("autoMafia").value),
-        civilian: Number($("autoCivilian").value),
+        civilian: Number($("autoCitizen").value),
         neutral: Number($("autoNeutral").value),
         helpersEnabled: $("autoHelpers").checked,
       },
     });
   }
 
-  ["autoMafia", "autoCivilian", "autoNeutral", "autoHelpers"].forEach(id => {
+  ["autoMafia", "autoCitizen", "autoNeutral", "autoHelpers"].forEach(id => {
     $(id).addEventListener("change", updateAutomaticConfig);
   });
 
@@ -1909,14 +2618,11 @@ $("enterGame").addEventListener("click", () => {
   hasEnteredGame = true;
   $("roleReveal").classList.add("hidden");
   $("gameScreen").classList.remove("hidden");
+  $("roleCardButton").classList.remove("hidden");
 });
 
 $("roleCardButton").addEventListener("click", () => {
-  $("roleCardModal").classList.toggle("hidden");
-});
-
-$("roleCardClose").addEventListener("click", () => {
-  $("roleCardModal").classList.add("hidden");
+  $("roleCardModal").classList.remove("hidden");
 });
 
 $("judgeSkip").addEventListener("click", () => {
@@ -1947,6 +2653,12 @@ $("voteSkip").addEventListener("click", () => {
   if (window.latestRoomState) updateVotingPanel(window.latestRoomState);
   send({ type: "submit-vote", targetId: "skip" });
   $("voteStatus").textContent = "Submitting Skip Vote...";
+});
+
+$("returnToLobbyButton").addEventListener("click", () => {
+  if (window.latestRoomState?.hostId !== playerId || !window.latestRoomState?.gameOver) return;
+  $("returnToLobbyButton").disabled = true;
+  send({ type: "return-to-lobby" });
 });
 </script>
 </body>
